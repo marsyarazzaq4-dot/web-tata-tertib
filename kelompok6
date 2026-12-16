@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-BPKM & Tata Tertib | SMA Islam Al Azhar 19 Ciracas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Amiri', 'Georgia', 'serif'],
+          },
+          colors: {
+            alazhar: {
+              emerald: '#065f46',
+              dark: '#022c22',
+              teal: '#0d9488',
+              gold: '#d97706',
+              navy: '#0f172a',
+              cream: '#fdfbf7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .ebook-paper {
+      background-color: #fdfbf7;
+      background-image: radial-gradient(#e5e0d8 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      box-shadow: inset 12px 0 25px -12px rgba(0, 0, 0, 0.12), 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MODAL KONFIRMASI / PRATINJAU -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start gap-3.5">
+        <div id="modalIcon" class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-lg">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+          <div id="modalBody" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></div>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Tutup</button>
+        <button id="modalConfirmBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 1: LOGIN SCREEN DUA PERAN (TANPA AUTO-FILL NAMA/NISN)         -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="min-h-screen flex flex-col lg:flex-row bg-slate-950">
+    <!-- Left Branding Panel -->
+    <div class="lg:w-1/2 bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-900 text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="islamic-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#fbbf24" stroke-width="1"/>
+              <circle cx="30" cy="30" r="10" fill="none" stroke="#fbbf24" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#islamic-grid)" />
+        </svg>
+      </div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-2xl mb-6">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-lg shadow">
+            <i class="fa-solid fa-mosque"></i>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">YPI Al Azhar • NPSN 69977033</p>
+            <p class="text-sm font-extrabold text-white">SMA Islam Al Azhar 19 Ciracas</p>
+          </div>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Sistem Digital <span class="text-amber-400">E-BPKM</span> & Tata Tertib
+        </h1>
+        <p class="mt-4 text-emerald-100/90 text-sm sm:text-base max-w-lg leading-relaxed">
+          Buku Pribadi Kedisiplinan Murid berbasis <strong>Metode Tingkat Pelanggaran (Tingkat 0 s.d. Tingkat V)</strong>, alur <strong>Upload & Verifikasi Bukti Pemutihan</strong> antara Murid dan Guru, serta E-Book lengkap Pasal 1 s.d. Pasal 15.
+        </p>
+      </div>
+
+      <div class="relative z-10 mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-8 border-t border-white/15">
+        <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+          <div class="text-amber-400 text-lg mb-1"><i class="fa-solid fa-layer-group"></i></div>
+          <p class="text-xs font-semibold text-white">Metode Tingkat 0–V</p>
+          <p class="text-[11px] text-emerald-200/80 mt-0.5">Tingkat menyesuaikan frekuensi kejadian otomatis.</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+          <div class="text-amber-400 text-lg mb-1"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <p class="text-xs font-semibold text-white">Bukti Pemutihan</p>
+          <p class="text-[11px] text-emerald-200/80 mt-0.5">Murid unggah bukti, Guru memverifikasi.</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+          <div class="text-amber-400 text-lg mb-1"><i class="fa-solid fa-book-quran"></i></div>
+          <p class="text-xs font-semibold text-white">E-Book Pasal 1–15</p>
+          <p class="text-[11px] text-emerald-200/80 mt-0.5">Pedoman tata tertib lengkap siap baca.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Login Form Panel (Manual Input Only) -->
+    <div class="lg:w-1/2 bg-slate-50 flex items-center justify-center p-6 sm:p-12">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/80 p-7 sm:p-9">
+        <div class="text-center mb-7">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold tracking-wide uppercase mb-2">Portal Autentikasi Resmi</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Masuk ke Sistem E-BPKM</h2>
+          <p class="text-sm text-slate-500 mt-1">Silakan pilih peran dan masukkan kredensial Anda secara manual</p>
+        </div>
+
+        <!-- Role Switcher Tabs -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6">
+          <button type="button" id="tabRoleMurid" onclick="selectLoginRole('murid')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-emerald-800 shadow-sm">
+            <i class="fa-solid fa-user-graduate"></i> Murid / OTM
+          </button>
+          <button type="button" id="tabRoleGuru" onclick="selectLoginRole('guru')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+            <i class="fa-solid fa-chalkboard-user"></i> Guru / Walas / Tanse
+          </button>
+        </div>
+
+        <!-- Alert Error Box on Invalid Login -->
+        <div id="loginErrorBox" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-semibold flex items-start gap-2.5 fade-in">
+          <i class="fa-solid fa-triangle-exclamation text-rose-600 text-base mt-0.5 shrink-0"></i>
+          <div id="loginErrorText">NISN atau kata sandi tidak valid.</div>
+        </div>
+
+        <form onsubmit="handleManualLogin(event)" autocomplete="off" class="space-y-4">
+          <div>
+            <label id="loginIdLabel" for="loginIdInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">NISN Murid (10 Digit)</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <i class="fa-solid fa-id-badge"></i>
+              </span>
+              <input id="loginIdInput" type="text" required value="" autocomplete="off" placeholder="Ketik NISN Anda (contoh: 10 digit angka)" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="loginPassInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Sandi</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input id="loginPassInput" type="password" required value="" autocomplete="new-password" placeholder="Masukkan kata sandi" class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition" />
+              <button type="button" onclick="togglePasswordVisibility()" title="Tampilkan/Sembunyikan Sandi" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700">
+                <i id="passEyeIcon" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <p id="loginCredentialHint" class="text-[11px] text-slate-500 mt-2">
+              Gunakan <strong>NISN pribadi</strong> yang terdaftar pada kelas 11 A – 11 E dan kata sandi standar sekolah.
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-2">
+            <span>Masuk ke Portal</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-200 text-center">
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <i class="fa-solid fa-shield-halved text-emerald-700 mr-1"></i>
+            Sistem memverifikasi kecocokan <strong>NISN (157 Peserta Didik)</strong> atau akun <strong>Guru / Tim Tanse</strong> sebelum membuka akses BPKM.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 2: MAIN APPLICATION SHELL                                     -->
+  <!-- ===================================================================== -->
+  <div id="mainApp" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar (Al Azhar Navy & Emerald) -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md border-b border-emerald-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand -->
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-base shadow">
+              <i class="fa-solid fa-mosque"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-sm sm:text-base tracking-tight">E-BPKM SMAIA 19</span>
+                <span id="roleBadgeHeader" class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Murid</span>
+              </div>
+              <p class="text-[11px] text-slate-300 hidden sm:block">SMA Islam Al Azhar 19 Ciracas • NPSN 69977033</p>
+            </div>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex items-center gap-1.5">
+            <button onclick="switchPage('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-emerald-700 text-white">
+              <i class="fa-solid fa-house"></i> <span id="navHomeLabel">Home</span>
+            </button>
+            <button onclick="switchPage('pemutihan-siswa')" id="nav-pemutihan-siswa" class="nav-btn hidden px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Input Bukti Pemutihan
+            </button>
+            <button onclick="switchPage('input')" id="nav-input" class="nav-btn hidden px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+              <i class="fa-solid fa-file-circle-plus"></i> Input Pelanggaran
+            </button>
+            <button onclick="switchPage('ebook')" id="nav-ebook" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+              <i class="fa-solid fa-book-open"></i> E-Book Tata Tertib
+            </button>
+          </nav>
+
+          <!-- User Profile & Logout -->
+          <div class="flex items-center gap-3">
+            <div class="text-right hidden sm:block">
+              <p id="headerUserName" class="text-xs font-bold text-white">-</p>
+              <p id="headerUserSub" class="text-[11px] text-emerald-300">-</p>
+            </div>
+            <button onclick="logout()" title="Keluar" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white transition text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span class="hidden sm:inline">Keluar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <div id="mobileNavGrid" class="md:hidden grid grid-cols-3 border-t border-slate-800 bg-slate-900/95">
+        <button onclick="switchPage('home')" id="mnav-home" class="mnav-btn py-2.5 text-xs font-bold flex flex-col items-center gap-1 text-amber-400 border-b-2 border-amber-400">
+          <i class="fa-solid fa-house text-sm"></i>
+          <span id="mnavHomeLabel">Home</span>
+        </button>
+        <button onclick="switchPage('pemutihan-siswa')" id="mnav-pemutihan-siswa" class="mnav-btn hidden py-2.5 text-xs font-bold flex flex-col items-center gap-1 text-slate-300">
+          <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+          <span>Bukti Pemutihan</span>
+        </button>
+        <button onclick="switchPage('input')" id="mnav-input" class="mnav-btn hidden py-2.5 text-xs font-bold flex flex-col items-center gap-1 text-slate-300">
+          <i class="fa-solid fa-file-circle-plus text-sm"></i>
+          <span>Input Pelanggaran</span>
+        </button>
+        <button onclick="switchPage('ebook')" id="mnav-ebook" class="mnav-btn py-2.5 text-xs font-bold flex flex-col items-center gap-1 text-slate-300">
+          <i class="fa-solid fa-book-open text-sm"></i>
+          <span>E-Book Tata Tertib</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1A: HOME KHUSUS MURID (OUTPUT PELANGGARAN & STATUS PEMUTIHAN)  -->
+      <!-- =================================================================== -->
+      <section id="page-home-siswa" class="hidden space-y-6 fade-in">
+        <!-- Kartu Identitas Murid -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="siswaAvatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-emerald-800 to-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-xl shadow-md shrink-0">
+              AF
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="siswaNameDisplay" class="text-lg sm:text-xl font-extrabold text-slate-900">-</h2>
+                <span id="siswaClassDisplay" class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">Kelas 11 A</span>
+                <span id="siswaNisnDisplay" class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">NISN: -</span>
+              </div>
+              <p id="siswaWalasDisplay" class="text-xs sm:text-sm font-semibold text-emerald-800 mt-1">Wali Kelas: -</p>
+              <p id="siswaMetaDisplay" class="text-xs text-slate-500 mt-0.5">NPSN: 69977033</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Pasal 14 Ayat 3</p>
+              <p class="text-xs font-bold text-slate-700">Hak Apresiasi Akademis</p>
+            </div>
+            <span id="siswaApresiasiBadge" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800">Berhak</span>
+          </div>
+        </div>
+
+        <!-- Rekap Akumulasi Tingkat Pelanggaran (Tingkat I - V) -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-emerald-700"></i> Rekap Akumulasi Pelanggaran (Metode Tingkat I – V)
+            </h3>
+            <span id="siswaTier0Note" class="text-xs text-slate-500">Ambang Batas Apresiasi: T1&lt;6, T2&lt;4, T3&lt;3, T4&lt;2, T5&lt;1</span>
+          </div>
+          <div id="siswaTierCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Kotak Prosedur Penanganan & Bentuk Pemutihan -->
+        <div id="siswaPemutihanCard" class="bg-white rounded-2xl shadow-sm border-2 border-emerald-300 overflow-hidden">
+          <div id="siswaPemutihanBanner" class="bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-800 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-scale-balanced text-amber-400 text-lg"></i>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-emerald-200 font-bold">Prosedur Penanganan & Ketentuan Pemutihan</p>
+                <h3 id="siswaProsedurTitle" class="text-base sm:text-lg font-extrabold">-</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="siswaProsedurBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950">Status</span>
+              <button type="button" onclick="switchPage('pemutihan-siswa')" class="px-3.5 py-1.5 rounded-xl bg-white text-emerald-950 hover:bg-amber-300 text-xs font-extrabold shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Input Bukti Pemutihan
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kategori Tingkatan Tercapai</p>
+                <p id="siswaProsedurTrigger" class="text-sm font-bold text-slate-800 mt-1">-</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pihak Penanggung Jawab</p>
+                <p id="siswaProsedurHandler" class="text-sm font-bold text-slate-800 mt-1">-</p>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-300">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-lg shadow-sm">
+                  <i class="fa-solid fa-book-quran"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">Bentuk Pemutihan yang Wajib Dilakukan</span>
+                  <p id="siswaProsedurPemutihan" class="text-sm sm:text-base font-bold text-slate-900 mt-1 leading-relaxed">-</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riwayat Output Pelanggaran yang Diinput Guru (Read-Only) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Daftar Catatan Pelanggaran dari Guru / Tanse</h3>
+              <p class="text-xs text-slate-500">Output resmi catatan BPKM beserta bentuk pembinaan awal (Hanya Baca)</p>
+            </div>
+            <span id="siswaTotalRecordBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0 Catatan</span>
+          </div>
+          <div id="siswaViolationList" class="divide-y divide-slate-100">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1C: TAB KHUSUS MURID -> INPUT BUKTI PEMUTIHAN PELANGGARAN      -->
+      <!-- =================================================================== -->
+      <section id="page-pemutihan-siswa" class="hidden space-y-6 fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Form Input Bukti Pemutihan Pelanggaran (2 Cols) -->
+          <div class="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-emerald-900 px-6 sm:px-8 py-6 text-white">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Khusus Murid / OTM</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2.5">
+                <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i> Input Bukti Pemutihan Pelanggaran
+              </h2>
+              <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Pilih catatan pelanggaran/tahapan yang ingin diputihkan, tuliskan kegiatan pembinaan yang telah dituntaskan, lalu unggah bukti foto/dokumen.</p>
+            </div>
+
+            <form onsubmit="submitSiswaProof(event)" class="p-6 sm:p-8 space-y-5">
+              <!-- Pilih Catatan Pelanggaran / Tahap Pemutihan -->
+              <div>
+                <label for="proofTargetRecordSelect" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
+                  1. Pilih Catatan Pelanggaran / Tahap Pemutihan *
+                </label>
+                <select id="proofTargetRecordSelect" required class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+
+              <!-- Jenis Kegiatan Pembinaan / Pemutihan -->
+              <div>
+                <label for="proofActivityTypeSelect" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
+                  2. Bentuk Kegiatan Pembinaan / Pemutihan yang Dilaksanakan *
+                </label>
+                <select id="proofActivityTypeSelect" required class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none">
+                  <option value="Perjanjian Pembinaan dengan Wali Kelas (6x Tingkat I)">Perjanjian Pembinaan dengan Wali Kelas & Laporan Tanse (6x Tingkat I)</option>
+                  <option value="Ibadah Berjamaah di Masjid (9x Tingkat I / 4x Tingkat II)">Kegiatan Ibadah Berjamaah di Masjid (9x Tingkat I / 4x Tingkat II)</option>
+                  <option value="Setoran Hafalan ¼ Juz (12x T1 / 8x T2 / 3x T3)">Setoran Hafalan ¼ Juz (12x Tingkat I / 8x Tingkat II / 3x Tingkat III)</option>
+                  <option value="Setoran Hafalan ½ Juz (15x T1 / 12x T2 / 6x T3)">Setoran Hafalan ½ Juz (15x Tingkat I / 12x Tingkat II / 6x Tingkat III)</option>
+                  <option value="Setoran Hafalan ¾ Juz (18x T1 / 16x T2 / 9x T3)">Setoran Hafalan ¾ Juz (18x Tingkat I / 16x Tingkat II / 9x Tingkat III)</option>
+                  <option value="Setoran Hafalan 1 Juz (21x T1 / 20x T2 / 12x T3 / 2x T4)">Setoran Hafalan 1 Juz (21x Tingkat I / 20x Tingkat II / 12x Tingkat III / 2x Tingkat IV)</option>
+                  <option value="Pembinaan Langsung Guru Piket / Mapel / Keagamaan">Menuntaskan Pembinaan Langsung Guru Piket / Mapel / Sie Keagamaan</option>
+                </select>
+              </div>
+
+              <!-- Keterangan Detail Murid -->
+              <div>
+                <label for="proofNotesInput" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
+                  3. Keterangan Pelaksanaan Pembinaan *
+                </label>
+                <textarea id="proofNotesInput" rows="3" required placeholder="Contoh: Alhamdulillah saya sudah menuntaskan perjanjian pembinaan dengan Wali Kelas dan menyetorkan hafalan Al-Qur'an sesuai ketentuan." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-600 outline-none"></textarea>
+              </div>
+
+              <!-- Upload Foto / File Bukti -->
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
+                  4. Unggah Foto / Dokumen Bukti Pemutihan *
+                </label>
+                <label for="proofFileInput" class="flex flex-col items-center justify-center w-full p-5 border-2 border-dashed border-emerald-300 rounded-2xl bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition text-center">
+                  <i class="fa-solid fa-image text-3xl text-emerald-700 mb-2"></i>
+                  <span id="proofFileLabel" class="text-xs sm:text-sm font-bold text-emerald-900">Klik untuk pilih Foto / PDF Bukti Kegiatan</span>
+                  <span class="text-[11px] text-slate-500 mt-1">Format JPG, PNG, atau PDF (Maks. 5MB)</span>
+                  <input id="proofFileInput" type="file" accept="image/*,.pdf" required onchange="handleProofFileSelect(event)" class="hidden" />
+                </label>
+                <!-- Preview Box -->
+                <div id="proofUploadPreviewWrap" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <img id="proofUploadPreviewImg" src="" alt="Preview Bukti" class="hidden w-full max-h-56 object-contain rounded-lg mb-2 bg-white border border-slate-200" />
+                  <p id="proofUploadFileName" class="text-xs font-bold text-emerald-800 truncate"></p>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="switchPage('home')" class="px-5 py-3.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                  Kembali ke Home
+                </button>
+                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Kirim Bukti Pemutihan ke Guru / Tanse
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Kolom Kanan: Riwayat Status Pengajuan Pemutihan Murid -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 h-fit">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+              <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Riwayat Bukti Terkirim</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Status verifikasi oleh Guru / Tanse</p>
+              </div>
+              <i class="fa-solid fa-clock-rotate-left text-emerald-700"></i>
+            </div>
+            <div id="siswaProofHistoryList" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1B: HOME KHUSUS GURU (VERIFIKASI BUKTI MURID & REKAP ROMBEL)   -->
+      <!-- =================================================================== -->
+      <section id="page-home-guru" class="hidden space-y-6 fade-in">
+        <!-- Banner Header Guru -->
+        <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-emerald-900 rounded-2xl p-6 text-white shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider mb-2">Dashboard Guru / Wali Kelas / Tim Tanse</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Monitoring Kedisiplinan & Verifikasi Pemutihan</h2>
+            <p class="text-xs sm:text-sm text-emerald-100/85 mt-1">SMA Islam Al Azhar 19 Ciracas (NPSN: 69977033) • Total 157 Peserta Didik (Kelas 11 A – 11 E)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="confirmResetDemoData()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition">
+              <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Data Awal
+            </button>
+            <button onclick="switchPage('input')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> Input Pelanggaran Baru
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Stat Cards Guru -->
+        <div id="guruStatCards" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- KOTAK MASUK VERIFIKASI BUKTI PEMUTIHAN DARI LOGIN MURID -->
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-300 overflow-hidden">
+          <div class="bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-4 text-slate-950 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center text-lg shadow">
+                <i class="fa-solid fa-file-circle-check"></i>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold">Output Bukti Upload Pemutihan dari Murid</h3>
+                <p class="text-xs font-semibold text-slate-900/80">Periksa bukti kegiatan pemutihan yang diunggah murid, lalu setujui untuk memutihkan catatan BPKM</p>
+              </div>
+            </div>
+            <span id="pendingProofBadge" class="px-3 py-1 rounded-full bg-slate-950 text-amber-300 text-xs font-extrabold">0 Menunggu</span>
+          </div>
+
+          <div id="guruProofSubmissionsList" class="divide-y divide-slate-200">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- REKAP DATA BPKM MURID PER ROMBEL (11 A - 11 E + WALI KELAS) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekapitulasi Pelanggaran & Pemutihan Murid (11 A – 11 E)</h3>
+              <p id="guruRombelWalasInfo" class="text-xs sm:text-sm font-semibold text-emerald-800 mt-0.5">Menampilkan semua rombel (157 murid)</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <select id="guruClassFilter" onchange="renderGuruHome()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-extrabold text-slate-800 focus:ring-2 focus:ring-emerald-600 outline-none">
+                <option value="ALL">Semua Rombel (157)</option>
+                <option value="11 A">11 A — Pak Cepi Cahyadi, M.Pd.</option>
+                <option value="11 B">11 B — Bu Hj. Elvira Rosanti Aisiyah, S.Pd.</option>
+                <option value="11 C">11 C — Bu Siti Irma Fatimah, S.Pd.</option>
+                <option value="11 D">11 D — Bu Arlan Ronauli T, S.Pd.</option>
+                <option value="11 E">11 E — Pak Sendi Kurniawan, S.Pd.</option>
+              </select>
+              <select id="guruStatusFilter" onchange="renderGuruHome()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 focus:ring-2 focus:ring-emerald-600 outline-none">
+                <option value="HAS_CASES">Memiliki Catatan Pelanggaran</option>
+                <option value="ALL">Semua Murid (157)</option>
+              </select>
+              <input type="text" id="guruSearchInput" oninput="renderGuruHome()" placeholder="Cari nama / NISN..." class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+            </div>
+          </div>
+
+          <div id="guruStudentRecapList" class="divide-y divide-slate-100">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: INPUT PELANGGARAN (KHUSUS LOGIN GURU / TANSE)               -->
+      <!-- =================================================================== -->
+      <section id="page-input" class="hidden space-y-6 fade-in">
+        <div class="max-w-3xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-emerald-900 px-6 sm:px-8 py-6 text-white">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Khusus Guru / Wali Kelas / Tanse</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Input Pelanggaran Tata Tertib Murid</h2>
+              <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Pilih murid, jenis pelanggaran (dropdown), frekuensi kejadian, dan tingkat pelanggaran (Tingkat 0 – V).</p>
+            </div>
+
+            <form onsubmit="submitViolationForm(event)" class="p-6 sm:p-8 space-y-6">
+              <!-- Pilih Rombel & Murid Target -->
+              <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="inputStudentSelect" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                    Pilih Rombel & Nama Murid (157 Peserta)
+                  </label>
+                  <span id="inputStudentCountBadge" class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">157 Murid</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <select id="inputClassFilter" onchange="filterInputStudents()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-extrabold text-slate-800 focus:ring-2 focus:ring-emerald-600 outline-none">
+                    <option value="ALL">Semua Rombel (11 A – 11 E)</option>
+                    <option value="11 A">11 A — Pak Cepi Cahyadi, M.Pd.</option>
+                    <option value="11 B">11 B — Bu Hj. Elvira Rosanti Aisiyah, S.Pd.</option>
+                    <option value="11 C">11 C — Bu Siti Irma Fatimah, S.Pd.</option>
+                    <option value="11 D">11 D — Bu Arlan Ronauli T, S.Pd.</option>
+                    <option value="11 E">11 E — Pak Sendi Kurniawan, S.Pd.</option>
+                  </select>
+
+                  <select id="inputStudentSelect" required onchange="updateSelectedStudentInfoBox()" class="px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none">
+                    <!-- Populated by JS -->
+                  </select>
+                </div>
+
+                <!-- Info Otomatis NISN & Wali Kelas Murid Terpilih -->
+                <div id="inputSelectedStudentMeta" class="p-3 rounded-xl bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-slate-800">NISN: <span id="metaNisn">-</span></span>
+                  <span class="font-semibold text-emerald-800">Wali Kelas: <span id="metaWalas">-</span></span>
+                </div>
+              </div>
+
+              <!-- LANGKAH 1: PILIHAN DROPDOWN LANGSUNG JENIS PELANGGARAN -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="inputViolationType" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-950">
+                    1. Pelanggaran Apa (Pilih Jenis Pelanggaran) *
+                  </label>
+                  <span class="text-[11px] font-semibold text-slate-400">Kategori A, B, & C</span>
+                </div>
+                <select id="inputViolationType" required onchange="onViolationTypeChange()" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-sm font-medium text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                  <!-- Populated with optgroups A, B, C -->
+                </select>
+              </div>
+
+              <!-- LANGKAH 2 & 3: BERAPA KALI MELAKUKAN & TINGKAT BERAPA -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inputCount" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
+                    2. Berapa Kali Melakukan *
+                  </label>
+                  <div class="flex items-center">
+                    <button type="button" onclick="adjustInputCount(-1)" class="w-12 h-12 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg transition">-</button>
+                    <input type="number" id="inputCount" min="1" max="50" value="1" required oninput="onCountInputChange()" onchange="onCountInputChange()" class="w-full h-12 text-center border border-slate-300 text-base font-extrabold text-slate-900 focus:ring-2 focus:ring-emerald-600 outline-none" />
+                    <button type="button" onclick="adjustInputCount(1)" class="w-12 h-12 rounded-r-xl border border-l-0 border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg transition">+</button>
+                  </div>
+                  <p id="countRuleHint" class="text-[11px] text-slate-500 mt-1.5">Jumlah kejadian yang tercatat pada laporan ini.</p>
+                </div>
+
+                <div>
+                  <label for="inputTier" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-950 mb-2">
+                    3. Tingkat Berapa (Tingkat 0 – V) *
+                  </label>
+                  <select id="inputTier" required onchange="onTierManualChange()" class="w-full h-12 px-4 rounded-xl border-2 border-slate-300 bg-white text-sm font-extrabold text-slate-900 focus:border-emerald-600 outline-none">
+                    <option value="0">Tingkat 0 (Pembinaan Awal / Belum Masuk Tingkat I)</option>
+                    <option value="1">Tingkat I (Ringan)</option>
+                    <option value="2">Tingkat II (Sedang)</option>
+                    <option value="3">Tingkat III (Menengah Atas)</option>
+                    <option value="4">Tingkat IV (Berat)</option>
+                    <option value="5">Tingkat V (Sangat Berat / Khusus)</option>
+                  </select>
+                  <p id="tierRuleHint" class="text-[11px] text-emerald-700 font-medium mt-1.5">Otomatis menyesuaikan jenis & frekuensi pelanggaran.</p>
+                </div>
+              </div>
+
+              <!-- Preview Otomatis Bentuk Pembinaan & Penanggung Jawab -->
+              <div class="p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-clipboard-check"></i> Ketentuan Pembinaan & Penanggung Jawab
+                  </span>
+                  <span id="previewTierBadge" class="px-2.5 py-0.5 rounded-md bg-slate-700 text-white text-xs font-bold">Tingkat 0</span>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 font-semibold">Bentuk Pembinaan Langsung:</p>
+                  <p id="previewPembinaan" class="text-sm font-bold text-slate-900 mt-0.5">-</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 font-semibold">Penanggung Jawab / Keterangan:</p>
+                  <p id="previewPic" class="text-xs font-semibold text-emerald-800 mt-0.5">-</p>
+                </div>
+              </div>
+
+              <!-- Catatan Kronologi Opsional -->
+              <div>
+                <label for="inputNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Keterangan Kronologi / Waktu Kejadian (Opsional)</label>
+                <input type="text" id="inputNotes" placeholder="Contoh: Terlambat hadir apel pagi pukul 07.12 WIB" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="switchPage('home')" class="px-5 py-3.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                  Kembali ke Home
+                </button>
+                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-floppy-disk"></i> Simpan Catatan Pelanggaran ke BPKM
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: E-BOOK TATA TERTIB (SELURUH PASAL 1 S.D. PASAL 15 LENGKAP)  -->
+      <!-- =================================================================== -->
+      <section id="page-ebook" class="hidden fade-in">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+          <!-- E-Book Header -->
+          <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-book-open-reader"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">E-Book Digital Resmi</span>
+                <h2 class="text-lg sm:text-xl font-extrabold">Penjelasan Tata Tertib SMAIA 19 Ciracas (Pasal 1 – 15)</h2>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-emerald-200 self-start sm:self-auto">
+              <i class="fa-solid fa-scroll text-amber-300"></i> Tampilan Lengkap Semua Pasal
+            </span>
+          </div>
+
+          <!-- Navigasi Lompat Cepat -->
+          <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-3">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Lompat Cepat ke Pasal:</p>
+            <div id="ebookQuickJumpBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Seluruh Isi E-Book Pasal 1 s.d. Pasal 15 -->
+          <div class="p-4 sm:p-8 lg:p-10 bg-slate-100/70">
+            <div id="ebookFullDocumentContainer" class="ebook-paper rounded-2xl border border-amber-200/80 p-6 sm:p-10 max-w-4xl w-full mx-auto space-y-10"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+      &copy; 2026 SMA Islam Al Azhar 19 Ciracas (NPSN: 69977033) • Sistem Digital Buku Pribadi Kedisiplinan Murid (E-BPKM) & Tata Tertib
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC & DATA                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA E-BOOK TATA TERTIB LENGKAP (PASAL 1 S.D. PASAL 15)
+    // =========================================================================
+    const EBOOK_PASAL = [
+      {
+        pasal: "PASAL 1",
+        judul: "KETENTUAN UMUM",
+        konten: [
+          "Tata Tertib adalah suatu ketentuan yang mengatur kegiatan proses belajar mengajar demi tercapainya hasil belajar yang maksimal dengan cara menegakkan disiplin sekolah terhadap murid-murid.",
+          "Warga Sekolah adalah semua orang yang terlibat dan beraktivitas di lingkungan sekolah, baik secara langsung maupun tidak langsung. Ini mencakup murid, guru, kepala sekolah, tenaga kependidikan (staf tata usaha, pustakawan, karyawan kebersihan), serta pihak lain yang terlibat dalam kegiatan sekolah.",
+          "Murid berkewajiban mematuhi semua tata tertib yang berlaku di sekolah.",
+          "Murid berkewajiban mengikuti semua program sekolah."
+        ]
+      },
+      {
+        pasal: "PASAL 2",
+        judul: "KEHADIRAN DAN KEPULANGAN SEKOLAH",
+        konten: [
+          "Bel masuk dibunyikan pukul 07.00 WIB. Kecuali hari Jumat, bel masuk pukul 06.45 WIB.",
+          "Murid wajib finger print saat hadir dan pulang/ terdata otomatis ke WA orang tua.",
+          "Murid yang hadir di sekolah setelah pukul 06.46 WIB di hari jumat / 07.01 WIB di hari senin-kamis dinyatakan terlambat dan akan mendapatkan sanksi."
+        ]
+      },
+      {
+        pasal: "PASAL 3",
+        judul: "ABSENSI",
+        konten: [
+          "Murid yang tidak hadir ke sekolah karena sakit atau keperluan lain, orang tua wajib memberitahukan kepada Wali kelas.",
+          "Murid yang tidak hadir ke sekolah lebih dari 2 hari berturut-turut, orang tua wajib mengirimkan surat yang ditunjukkan kepada kepala sekolah.",
+          "Murid yang tidak hadir 3 kali dalam semester tanpa keterangan, dilakukan pemanggilan orang tua, melalui telepon atau surat.",
+          "Apabila pemanggilan tidak dipenuhi, maka dilakukan home visit.",
+          "Murid yang kehadirannya ≤ 80% per semester, tidak diperbolehkan mengikuti ujian semester."
+        ]
+      },
+      {
+        pasal: "PASAL 4",
+        judul: "KEGIATAN BELAJAR MENGAJAR",
+        konten: [
+          "1. Murid wajib ikut perwalian (TADARUS, LITERASI, IKRAR, BERDOA, dll) sebelum pelajaran dimulai.",
+          "2. Murid wajib bertadarus Al Qur’an sebelum pelajaran jam pertama dimulai dengan bimbingan Wali Kelas.",
+          "3. Murid tidak dibenarkan meninggalkan ruangan kelas selama pelajaran berlangsung, kecuali ada keperluan yang sangat mendesak dan mendapat izin dari guru.",
+          "4. Murid tidak dibenarkan keluar kelas pada waktu pergantian mata pelajaran dan harus menunggu sampai guru berikutnya datang",
+          "5. Jika guru belum datang ke kelas lebih dari 5 menit sesudah pergantian jam, pengurus kelas segera memberitahukan kepada guru yang bersangkutan, guru piket atau pimpinan sekolah.",
+          "6. Murid tidak dibenarkan makan dan minum saat KBM.",
+          "7. Ketika adzan berkumandang, semua kegiatan dihentikan untuk menyimak.",
+          "8. Murid wajib mengikuti kegiatan belajar mengajar di kelas sesuai dengan aturan yang diberlakukan guru mata pelajaran yang bersangkutan.",
+          "9. Setiap bapak/ibu guru mempunyai kewenangan untuk melakukan penindakan sesuai BPKM."
+        ]
+      },
+      {
+        pasal: "PASAL 5",
+        judul: "MENINGGALKAN SEKOLAH",
+        konten: [
+          "1. Murid tidak dibenarkan keluar dari lingkungan sekolah selama KBM. Murid yang meninggalkan sekolah karena ingin berobat di klinik Al Azhar harus mendapatkan izin dari guru yang mengajar dan guru piket serta menunjukkan surat berobat khusus dari sekolah (warna biru).",
+          "2. Murid yang meninggalkan sekolah karena sakit harus mendapat izin dari wali kelas, guru pengajar dan guru piket.",
+          "3. Murid yang meninggalkan sekolah karena keperluan keluarga atau lainnya, harus mendapat izin dari wali kelas, guru pengajar dan guru piket dengan membawa surat/alat komunikasi lainnya dari orang tua/wali murid.",
+          "4. Apabila Walikelas tidak berada di tempat, maka harus memperoleh izin guru BK/wakasek untuk mendapatkan izin.",
+          "5. Murid yang pulang sebelum KBM usai, maka orang tua wajib menginformasikan kepada wali kelas serta murid wajib membawa surat izin kepulangan melalui piket."
+        ]
+      },
+      {
+        pasal: "PASAL 6",
+        judul: "PAKAIAN SERAGAM",
+        konten: [
+          "Murid harus memakai seragam sekolah dari hari Senin s.d. Jumat, dengan ketentuan :",
+          "1. MURID PUTERA",
+          "   1.1 BAJU / KEMEJA",
+          "       1.1.1. Kemeja lengan pendek, batas + 2 jari di atas siku, lingkar badan minimal 2 jari dari sisi luar tubuh paling luar, Panjang baju minimal sepanjang pergelangan tangan.",
+          "       1.1.2. Kemeja dimasukkan ke dalam celana dan harus rapi, serta memakai ikat pinggang warna hitam selama berada di lingkungan sekolah.",
+          "       1.1.3. Murid harus menggunakan seragam olah raga pada waktu pelajaran olah raga yang telah ditentukan sekolah.",
+          "       1.1.4. Baju olahraga hanya dikenakan saat jam pelajaran olahraga dan jumat sehat.",
+          "   1.2. CELANA PANJANG",
+          "       1.2.1 Celana model biasa (pipa) tidak ketat dengan kantong dipinggir, saku belakang bukan saku tempel.",
+          "       1.2.2. Bagian atas tepat digaris pinggang (tepat di pusar).",
+          "       1.2.3. Bagian ujung celana bawah tepat pada mata kaki, tidak dilipat dan diameternya minimal bagian bawah celana bisa ditarik sampai ke lutut.",
+          "2. MURID PUTRI",
+          "   2.1. BAJU TUNIK",
+          "       2.1.1. Tunik lengan panjang, lingkar badan minimal 2 jari dari sisi luar tubuh paling luar, panjang baju minimal sepanjang ujung jari tangan yang diluruskan ke bawah.",
+          "       2.1.2. Wajib menggunakan kerudung di lingkungan dan kegiatan sekolah setiap hari dan rambut tidak tampak keluar dari kerudung.",
+          "       2.1.3. Murid harus menggunakan seragam olah raga pada waktu pelajaran olah raga yang telah ditentukan sekolah.",
+          "       2.1.4. Baju olahraga hanya dikenakan saat jam pelajaran olahraga dan jumat sehat.",
+          "   2.2. ROK",
+          "       2.2.1. Rok bagian bawah harus menutupi mata kaki dan tidak berbelah.",
+          "       2.2.2. Rok bagian atas tepat di pinggang (tepat di pusar).",
+          "       2.2.3. Model rok sesuai aturan sekolah/rampel/tidak span (lebar bawah minimal 60cm/1 keramik sekolah).",
+          "       2.2.4. Ukuran lebar pinggul rok masih dapat diputar.",
+          "   2.3. PAKAIAN DALAM",
+          "       2.3.1. Diwajibkan memakai kaos dalam berwarna putih polos.",
+          "       2.3.2. Murid putri diwajibkan memakai legging.",
+          "       2.3.3. Jika murid putri tampak rambutnya, maka murid tersebut wajib menggunakan ciput / dalaman hijab.",
+          "   2.4. KAOS KAKI",
+          "       2.4.1. Diwajibkan menggunakan kaos kaki yang minimal menutupi mata kaki.",
+          "       2.4.2. Kegiatan Pramuka menggunakan kaos kaki warna hitam.",
+          "   2.5. SEPATU",
+          "       2.5.1. Warna bebas, model standar sepatu sekolah dan olahraga bukan flatshoes/sepatu sandal."
+        ]
+      },
+      {
+        pasal: "PASAL 7",
+        judul: "PERHIASAN / BARANG BERHARGA",
+        konten: [
+          "Murid putri tidak dibenarkan memakai perhiasan yang berlebihan.",
+          "Murid putra tidak dibenarkan memakai aksesoris.",
+          "Murid tidak dibenarkan membawa uang berlebihanke sekolah.",
+          "Murid dilarang membawa HP ke dalam kelas dan diletakkan di tempat yang telah disediakan.",
+          "Murid diwajibkan menjaga barang bawaan masing-masing, jika terjadi kehilangan tidak menjadi tanggung jawab sekolah.",
+          "Penggunaan device digital classroom diperbolehkan seizin guru."
+        ]
+      },
+      {
+        pasal: "PASAL 8",
+        judul: "MEMELIHARA 7K",
+        konten: [
+          "Murid bertanggung jawab memelihara, menjaga, melaksanakan dan membudayakan 7K (Keamanan, Ketertiban, Keindahan, Kekeluargaan, Kebersihan, Kenyamanan, dan Kerindangan) di lingkungan sekolah.",
+          "Murid wajib memelihara dan menjaga sarana dan prasarana sekolah.",
+          "Peralatan belajar (selain buku pelajaran) milik pribadi, seperti : pensil, spidol, pakaian olah raga, mukena harus disimpan dalam loker.",
+          "Murid dilarang mengadakan acara ulang tahun di tempat KBM dan di lingkungan sekolah."
+        ]
+      },
+      {
+        pasal: "PASAL 9",
+        judul: "KEGIATAN KEAGAMAAN",
+        konten: [
+          "Murid wajib melaksanakan sholat dhuha, sholat Dzuhur dan Ashar berjamaah dan sholat Jum’at di sekolah.",
+          "Murid wajib mengikuti kegiatan keagamaan yang diadakan sekolah.",
+          "Bagi murid putri yang berhalangan wajib mengikuti program sekolah."
+        ]
+      },
+      {
+        pasal: "PASAL 10",
+        judul: "SIKAP / PERILAKU",
+        konten: [
+          "Murid wajib bersikap sopan dan santun, menghormati orangtua/wali, guru, karyawan, tamu dan sesama murid di sekolah maupun di luar sekolah.",
+          "Murid mengucapkan salam kepada guru, karyawan, tamu sekolah dan sesama murid.",
+          "Murid wajib menjaga nama baik Sekolah dan Yayasan Sekolah di manapun berada.",
+          "Murid wajib mengikuti apel/upacara bendera di sekolah dengan khidmat."
+        ]
+      },
+      {
+        pasal: "PASAL 11",
+        judul: "TUGAS, ULANGAN DAN RAPOR",
+        konten: [
+          "Murid wajib mengerjakan tugas, pekerjaan rumah (PR) dan mengikuti ulangan.",
+          "Murid yang tidak mengikuti ulangan susulan tanpa keterangan, diberi nilai 0.",
+          "Murid wajib mengikuti remedial yang telah dijadwalkan.",
+          "Murid wajib mengikuti ulangan umum Semester 1, 2, dan Evaluasi lainnya yang diadakan oleh sekolah.",
+          "Buku rapor yang dibagikan harus ditandatangani oleh orang tua / wali murid."
+        ]
+      },
+      {
+        pasal: "PASAL 12",
+        judul: "LARANGAN – LARANGAN",
+        konten: [
+          "1. Membawa barang-barang yang tidak diizinkan oleh guru.",
+          "2. Meletakkan barang-barang yang tidak berhubungan dengan pelajaran di meja belajar pada saat KBM berlangsung.",
+          "3. Merokok atau sejenisnya di dalam lingkungan dan kegiatan sekolah.",
+          "4. Jajan atau makan di luar lingkungan sekolah pada jam sekolah.",
+          "5. Membuang sampah sembarangan / tidak pada tempatnya.",
+          "6. Membuat keributan, kegaduhan baik di dalam maupun di luar sekolah.",
+          "7. Meninggalkan kelas atau sekolah pada saat KBM tanpa izin.",
+          "8. Mencoret-coret atau merusak meja, kursi dan sarana belajar lainnya.",
+          "9. Membawa, menggunakan dan mengedarkan zat / obat terlarang (NAPZA).",
+          "10. Berambut panjang bagi murid putera (menyentuh kerah baju bagian belakang, menyentuh alis mata, menyentuh telinga, dan maksimum panjang rambut 5 cm), serta berjambang.",
+          "11. Mengecat, mengukir, menata rambut berlebihan (mohawk, punk, dan sejenisnya).",
+          "12. Bertato/piercing baik permanen ataupun tidak.",
+          "13. Memanjangkan dan mengecat kuku.",
+          "14. Memakai pakaian ketat, pendek dan atau transparan.",
+          "15. Bermake up ke sekolah.",
+          "16. Menggunakan pakaian bebas untuk urusan kedinasan sekolah.",
+          "17. Berpacaran; berfoto mesra di dalam handphone/sosial media.",
+          "18. Keluar masuk sekolah tidak melewati pintu gerbang yang sudah ditentukan (melompati / menerobos pagar).",
+          "19. Bermain kartu, judi dan sejenisnya di dalam dan di luar sekolah.",
+          "20. Memakai jaket/sweater, kecuali dalam keadaan sakit yang sudah diinfokan oleh walas.",
+          "21. Membentuk atau masuk menjadi anggota organisasi selain OSIS/EKSKUL.",
+          "22. Menggunakan atribut di luar organisasi sekolah.",
+          "23. Memalsukan dokumen sekolah dalam bentuk apapun dan murid dilarang menggunakannya dengan alasan apapun.",
+          "24. Menggunakan sepatu highheels/flatshoes"
+        ]
+      },
+      {
+        pasal: "PASAL 13",
+        judul: "SANKSI-SANKSI",
+        konten: [
+          "Murid yang melanggar ketentuan tata tertib di atas akan diambil tindakan dengan ketentuan berikut:",
+          "A. MEKANISME PENANGANAN KASUS :",
+          "Penanganan kasus dilakukan secara bertingkat dari guru mata pelajaran, guru piket, Wali Kelas, guru BK, tim Tanse dan pimpinan sekolah, dengan membuat laporan kejadian kasus.",
+          "   1. Apabila dianggap perlu, Wali kelas/BK/tim tanse/pimpinan sekolah akan membuat surat pemberitahuan kasus kepada orang tua/wali dan atau memanggil ke sekolah untuk dilakukan proses penanganan kasus.",
+          "   2. Setiap bentuk pelanggaran yang dilakukan oleh seorang murid, akan dicatat dalam BPKM.",
+          "   3. Bentuk sanksi yang diberikan, ditentukan oleh tingkat pelanggaran dan jenis kasus.",
+          "B. KETENTUAN KHUSUS",
+          "   1. Sekolah akan melakukan pemeriksaan khusus terhadap murid yang diindikasikan membawa, mengedarkan dan menggunakan obat-obatan terlarang bekerjasama dengan pihak yang terkait.",
+          "   2. Tes urine/darah dapat dilakukan sewaktu-waktu tanpa persetujuan orang tua murid."
+        ]
+      },
+      {
+        pasal: "PASAL 14",
+        judul: "PEMUTIHAN CATATAN PELANGGARAN",
+        konten: [
+          "1. Pemutihan catatan pelanggaran adalah hak murid apabila sudah menuntaskan kegiatan pembinaan sesuai dengan ketentuan yang berlaku.",
+          "2. Pemutihan catatan pelanggaran adalah salah satu prasyarat untuk mendapat apresiasi akademis.",
+          "3. Murid tidak mendapat hak apresiasi nilai akademis pada rapat pleno dewan guru apabila:",
+          "   a. Tercatat di BPKM pelanggaran tingkat I sebanyak 6 kali di semester berjalan atau,",
+          "   b. Tercatat di BPKM pelanggaran tingkat II sebanyak 4 kali di semester berjalan atau,",
+          "   c. Tercatat di BPKM pelanggaran tingkat III sebanyak 3 kali di semester berjalan atau,",
+          "   d. Tercatat di BPKM pelanggaran tingkat IV sebanyak 2 kali di semester berjalan atau,",
+          "   e. Tercatat di BPKM pelanggaran tingkat V sebanyak 1 kali di semester berjalan."
+        ]
+      },
+      {
+        pasal: "PASAL 15",
+        judul: "PENUTUP",
+        konten: [
+          "1. Murid dan orang tua/wali murid telah menandatangani surat pernyataan persetujuan tata tertib sekolah pada saat wawancara PMB.",
+          "2. Segala sesuatu yang belum diatur dalam tata tertib ini akan dimusyawarahkan dan diputuskan melalui rapat pleno dewan guru sebagai forum tertinggi."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA 8 TAHAP PROSEDUR PENANGANAN & BENTUK PEMUTIHAN
+    // =========================================================================
+    const HANDLING_PROCEDURES = [
+      {
+        level: 1,
+        title: "1. Perjanjian dan Pemutihan Pelanggaran Murid",
+        triggerDesc: "6 kali Tingkat I",
+        handler: "Ditangani oleh Wali Kelas, dilaporkan ke (Tanse)",
+        pemutihan: "Pemutihan catatan pelanggaran didapatkan jika menuntaskan perjanjian pembinaan bersama Wali Kelas dan dilaporkan ke Tim Tanse.",
+        check: (c) => c.t1 >= 6
+      },
+      {
+        level: 2,
+        title: "2. Pemanggilan Orang Tua & Sanksi Pembinaan Karakter Mandiri (07.00 – Maghrib)",
+        triggerDesc: "9 kali Tingkat I atau 4 kali Tingkat II",
+        handler: "Ditangani oleh Wali Kelas, BK, Kemasjidan dan Tanse",
+        pemutihan: "Pemutihan catatan pelanggaran didapatkan jika melakukan kegiatan ibadah berjamaah di masjid sesuai dengan ketentuan sekolah.",
+        check: (c) => c.t1 >= 9 || c.t2 >= 4
+      },
+      {
+        level: 3,
+        title: "3. Pemanggilan Orang Tua & Sanksi Pembinaan Karakter Mandiri 1 x 24 jam",
+        triggerDesc: "12 kali Tingkat I atau 8 kali Tingkat II atau 3 kali Tingkat III",
+        handler: "Ditangani oleh Wali Kelas, BK, Kemasjidan dan Tanse",
+        pemutihan: "Pemutihan catatan pelanggaran didapatkan jika melakukan setoran hafalan ¼ juz yang ditentukan oleh sekolah.",
+        check: (c) => c.t1 >= 12 || c.t2 >= 8 || c.t3 >= 3
+      },
+      {
+        level: 4,
+        title: "4. Pemanggilan Orang Tua & Sanksi Pembinaan Karakter Mandiri 2 x 24 jam",
+        triggerDesc: "15 kali Tingkat I atau 12 kali Tingkat II atau 6 kali Tingkat III",
+        handler: "Ditangani oleh Wali Kelas, BK, Kemasjidan dan Tanse",
+        pemutihan: "Pemutihan catatan pelanggaran didapatkan jika melakukan setoran hafalan surat ½ Juz yang ditentukan oleh sekolah.",
+        check: (c) => c.t1 >= 15 || c.t2 >= 12 || c.t3 >= 6
+      },
+      {
+        level: 5,
+        title: "5. Pemanggilan Orang Tua, Peringatan I (SP I) & Pembinaan Karakter Mandiri 3 x 24 jam",
+        triggerDesc: "18 kali Tingkat I atau 16 kali Tingkat II atau 9 kali Tingkat III",
+        handler: "Ditangani oleh Wali Kelas, BK, Kemasjidan dan Tanse",
+        pemutihan: "Pemutihan catatan pelanggaran didapatkan jika melakukan setoran hafalan surat ¾ Juz yang ditentukan oleh sekolah.",
+        check: (c) => c.t1 >= 18 || c.t2 >= 16 || c.t3 >= 9
+      },
+      {
+        level: 6,
+        title: "6. Pemanggilan Orang Tua, Peringatan II (SP II) & Pembinaan Karakter Mandiri 4 x 24 jam",
+        triggerDesc: "21 kali Tingkat I atau 20 kali Tingkat II atau 12 kali Tingkat III atau 2 kali Tingkat IV",
+        handler: "Ditangani oleh Wali Kelas, BK, Kemasjidan dan Tanse",
+        pemutihan: "Pemutihan catatan pelanggaran didapatkan jika melakukan setoran hafalan surat 1 Juz yang ditentukan oleh sekolah.",
+        check: (c) => c.t1 >= 21 || c.t2 >= 20 || c.t3 >= 12 || c.t4 >= 2
+      },
+      {
+        level: 7,
+        title: "7. Konferensi Kasus Pelanggaran, Pemanggilan Orang Tua & Peringatan III (SP III)",
+        triggerDesc: "24 kali Tingkat I atau 24 kali Tingkat II atau 15 kali Tingkat III atau 4 kali Tingkat IV atau 1 kali Tingkat V",
+        handler: "Ditangani oleh Wali Kelas, BK, Tanse dan Pimpinan Sekolah",
+        pemutihan: "Menjalani keputusan hasil Konferensi Kasus Pelanggaran dan pembinaan khusus bersama Wali Kelas, BK, Tanse, dan Pimpinan Sekolah.",
+        check: (c) => c.t1 >= 24 || c.t2 >= 24 || c.t3 >= 15 || c.t4 >= 4 || c.t5 >= 1
+      },
+      {
+        level: 8,
+        title: "8. Sidang Pleno Dewan Guru",
+        triggerDesc: "2 kali Konferensi Kasus Pelanggaran (Surat Keputusan Akhir)",
+        handler: "Seluruh Dewan Guru",
+        pemutihan: "Keputusan mutlak berada pada Sidang Pleno Seluruh Dewan Guru (Surat Keputusan Akhir).",
+        check: (c) => c.konferensiCount >= 2
+      }
+    ];
+
+    // =========================================================================
+    // 3. KATALOG JENIS PELANGGARAN MURID (A, B, C) - TANPA PAKETAN KETERLAMBATAN
+    // =========================================================================
+    // Helper kalkulasi otomatis tingkat keterlambatan berdasarkan jumlah kejadian
+    function getLatenessRuleByCount(count) {
+      const c = parseInt(count || '1', 10);
+      if (c >= 9) {
+        return {
+          tier: 3,
+          tierLabel: "Tingkat III",
+          pembinaan: "Shalat dhuha 12 rakaat dilanjutkan dengan membaca surat Al Waqiah dan menuliskan inti sarinya",
+          pic: "Piket dan walas",
+          hint: "≥ 9 kali terlambat otomatis masuk Tingkat III"
+        };
+      } else if (c >= 6) {
+        return {
+          tier: 2,
+          tierLabel: "Tingkat II",
+          pembinaan: "Menulis resensi buku adab",
+          pic: "Piket",
+          hint: "6–8 kali terlambat otomatis masuk Tingkat II"
+        };
+      } else if (c >= 3) {
+        return {
+          tier: 1,
+          tierLabel: "Tingkat I",
+          pembinaan: "Menghafal bacaan shalat dan artinya",
+          pic: "Piket",
+          hint: "3–5 kali terlambat otomatis masuk Tingkat I"
+        };
+      } else {
+        return {
+          tier: 0,
+          tierLabel: "Tingkat 0 (Pembinaan Awal)",
+          pembinaan: "Teguran lisan, pencatatan di BPKM, dan pembinaan kedisiplinan oleh Piket",
+          pic: "Piket",
+          hint: "1–2 kali terlambat masuk Tingkat 0 (Belum masuk Tingkat I)"
+        };
+      }
+    }
+
+    const VIOLATION_CATALOG = [
+      // A. Kehadiran dan Kegiatan Belajar Mengajar (Item Tunggal Keterlambatan tanpa paketan 3x/6x/9x)
+      {
+        id: "A_LATE",
+        isDynamicLateness: true,
+        cat: "A. Kehadiran dan Kegiatan Belajar Mengajar",
+        name: "Terlambat datang ke sekolah lebih dari pukul 07.01 WIB (Khusus Jumat pukul 06.45 WIB)",
+        tier: 0,
+        tierLabel: "Dinamis (Tingkat 0 – III)",
+        pembinaan: "Teguran lisan, pencatatan di BPKM, dan pembinaan kedisiplinan oleh Piket",
+        pic: "Piket"
+      },
+      { id: "A4", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Terlambat masuk kelas pada saat pergantian jam/sesudah istirahat/sholat", tier: 1, tierLabel: "Tingkat I", pembinaan: "Guru mengarahkan murid ke piket untuk mendapat surat izin masuk", pic: "Piket dan Guru Mapel" },
+      { id: "A5", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Berangkat dari rumah tetapi tidak sampai ke sekolah / Bolos sekolah", tier: 2, tierLabel: "Tingkat II", pembinaan: "Walas menginformasikan ke OTM", pic: "Piket, Wali Kelas" },
+      { id: "A6", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Izin keluar sekolah dan tidak kembali lagi ke sekolah tanpa keterangan/perizinan", tier: 2, tierLabel: "Tingkat II", pembinaan: "Walas menginformasikan ke OTM", pic: "Piket, Wali Kelas" },
+      { id: "A7", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Memalsukan informasi (telepon, surat, SMS, WA, Line dll) untuk keperluan izin dari sekolah/tidak sekolah mengatasnamakan orang tua atau wali", tier: 2, tierLabel: "Tingkat II", pembinaan: "Guru mengarahkan murid menulis istigfar seratus kali (100) di kertas HVS", pic: "Wali Kelas, Tanse" },
+      { id: "A8", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Meninggalkan sekolah tanpa izin sebelum jam pulang sekolah", tier: 3, tierLabel: "Tingkat III", pembinaan: "Walas menginformasikan ke OTM", pic: "Piket, Wali Kelas" },
+      { id: "A9", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Tidak mengikuti perwalian (ikrar dan tadarrus) pada pagi hari di kelas", tier: 1, tierLabel: "Tingkat I", pembinaan: "Melaksanakan ikrar, tadarus, dan infaq di depan guru piket", pic: "Piket" },
+      { id: "A10", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Tidak mengerjakan tugas/PR/setoran hafalan", tier: 1, tierLabel: "Tingkat I", pembinaan: "Dicatat pada buku pelanggaran berbasis digital", pic: "Guru Mapel" },
+      { id: "A11", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Menggunakan gadget atau alat elektronik lainnya (speaker, headset, laptop, tablet/ipad) tanpa seizin guru pelajaran dan atau tidak mengumpulkan HP/Gadget kepada Wali Kelas/Guru Mapel", tier: 2, tierLabel: "Tingkat II", pembinaan: "Gadget disita minimal sepekan Maksimal 1 Semester", pic: "Guru Mapel, Wali Kelas, Tanse" },
+      { id: "A12", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Tidak mengikuti kegiatan upacara Sekolah tanpa izin", tier: 2, tierLabel: "Tingkat II", pembinaan: "Hormat kepada bendera Merah Putih dengan menyanyikan lagu wajib Indonesia Raya (Lagu Kebangsaan)", pic: "Piket, Tanse" },
+      { id: "A13", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Sengaja tidak mengikuti shalat berjamaah sesuai dengan aturan SMAIA 19 Ciracas", tier: 3, tierLabel: "Tingkat III", pembinaan: "Menginformasikan kepada Wali Kelas dan OTM serta menuliskan kronologi kejadian, serta melakukan Shalat Taubat", pic: "Piket Shalat, Walas, Sie Keagamaan" },
+      { id: "A14", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Murid putri yang telah selesai menstruasi/berhalangan namun belum mandi wajib sehingga menjadi alasan untuk tidak shalat", tier: 3, tierLabel: "Tingkat III", pembinaan: "Menginformasikan kepada Wali Kelas dan OTM serta mandi wajib di sekolah", pic: "Piket Shalat, Walas, Sie Keagamaan" },
+      { id: "A15a", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Pelanggaran shalat sunnah dan jadwal ibadah: a. Murid tidak melaksanakan sholat sunnah rawatib", tier: 1, tierLabel: "Tingkat I", pembinaan: "Diminta untuk melaksanakan shalat sunnah", pic: "Piket shalat, Walas, Sie Keagamaan" },
+      { id: "A15b", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Pelanggaran shalat sunnah dan jadwal ibadah: b. Murid tidak melaksanakan penjadwalan kultum, Imam, Adzan, Dzikir dan Doa sesuai jadwal", tier: 1, tierLabel: "Tingkat I", pembinaan: "Bertugas di hari selanjutnya", pic: "Piket shalat, Walas, Sie Keagamaan" },
+      { id: "A16", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Tidak mengikuti kegiatan program keagamaan yang diadakan sekolah (PHBI, Mabit, Dhuha, Tahsin, dll)", tier: 2, tierLabel: "Tingkat II", pembinaan: "Diberikan tugas pengganti", pic: "Walas, Sie Keagamaan, Panitia" },
+      { id: "A17", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Tidak mengikuti program kegiatan sekolah tanpa keterangan (Salam, Camp, Jambore Pramuka, Seminar dll)", tier: 3, tierLabel: "Tingkat III", pembinaan: "Diberikan tugas pengganti", pic: "Panitia, Wali Kelas" },
+      { id: "A18", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Tidak membawa perangkat KBM", tier: 1, tierLabel: "Tingkat I", pembinaan: "Diinformasikan ke Walas dan OTM untuk bisa dikirim dari rumah ke sekolah", pic: "Guru Mapel, Walas" },
+      { id: "A19", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Terlambat hadir dan atau tidak mengikuti kegiatan pramuka tetapi hadir di sekolah dan tidak sedang sakit atau ada halangan lainnya", tier: 2, tierLabel: "Tingkat II", pembinaan: "Diberikan pembinaan oleh kakak Pembina Pramuka/ASBD", pic: "Piket, Pembina Pramuka/ASBD" },
+      { id: "A20", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Telat melaksanakan sholat berjamaah (ruku)", tier: 2, tierLabel: "Tingkat II", pembinaan: "Diberikan pembinaan oleh Sie Keagamaan", pic: "Piket, Tanse, Guru Agama" },
+      { id: "A21", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Meninggalkan jam pelajaran dengan atau tanpa izin dan tidak kembali ke kelas", tier: 2, tierLabel: "Tingkat II", pembinaan: "Diberikan pembinaan oleh guru Mapel", pic: "Guru Mapel dan Wali Kelas" },
+      { id: "A22", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Tidak lapor piket/wali kelas, tidak Finger Print / absen saat masuk dan pulang sekolah", tier: 1, tierLabel: "Tingkat I", pembinaan: "Diberikan pembinaan oleh Walas dan diinformasikan ke OTM", pic: "Piket, Wali Kelas" },
+      { id: "A23", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Melakukan ketidakjujuran / kecurangan saat pelaksanaan ujian", tier: 2, tierLabel: "Tingkat II", pembinaan: "Diberikan nilai nol dan diinformasikan ke OTM", pic: "Guru Mapel, Walas, Panitia Ujian, Tanse" },
+      { id: "A24", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Mencabut MDM Ipad", tier: 3, tierLabel: "Tingkat III", pembinaan: "Membayar kembali administrasi pemasangan MDM + HP disita 2 hari", pic: "Guru Mapel, Tim Digital dan Wali Kelas" },
+      { id: "A25", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Keluar dari classroom IPAD", tier: 2, tierLabel: "Tingkat II", pembinaan: "HP disita 1 hari", pic: "Guru Mapel dan Wali Kelas" },
+      { id: "A26", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Hanya diizinkan menggunakan satu device untuk proses pembelajaran, apabila memiliki device lain wajib dikumpulkan selama KBM berlangsung", tier: 2, tierLabel: "Tingkat II", pembinaan: "HP disita 1 hari", pic: "Guru Mapel dan Wali Kelas" },
+      { id: "A27", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Dilarang bermain Game, Chattingan, dan media sosial selama proses KBM", tier: 2, tierLabel: "Tingkat II", pembinaan: "HP disita 1 hari", pic: "Guru Mapel dan Wali Kelas" },
+      { id: "A28", cat: "A. Kehadiran dan Kegiatan Belajar Mengajar", name: "Mengganggu stabilitas KBM", tier: 2, tierLabel: "Tingkat II", pembinaan: "Pemindahan tempat duduk dan sanksi edukatif dari bapak / ibu pengajar", pic: "Guru Mapel dan Wali Kelas" },
+
+      // B. Seragam Sekolah dan Pakaian
+      { id: "B1", cat: "B. Seragam Sekolah dan Pakaian", name: "Memakai seragam tidak sesuai dengan jadwal dan ketentuan sekolah (Contoh: Hari Senin seharusnya putih-putih, memakai putih-abu abu)", tier: 1, tierLabel: "Tingkat I", pembinaan: "Diinformasikan ke Walas dan OTM untuk bisa dikirim dari rumah ke sekolah / Beli di Koperasi Sekolah", pic: "Piket, Guru Mapel, Wali Kelas" },
+      { id: "B2", cat: "B. Seragam Sekolah dan Pakaian", name: "Mengenakan atribut lembaga lain dan atau atribut yang bertentangan dengan nilai-nilai keislaman dan kependidikan (Contoh: Jaket Genk Sekolah, 4.20, Illuminati, dll)", tier: 2, tierLabel: "Tingkat II", pembinaan: "Barang disita dan tidak dikembalikan", pic: "Piket, Wali Kelas, Tanse" },
+      { id: "B3a", cat: "B. Seragam Sekolah dan Pakaian", name: "Ketentuan pakaian seragam: a. Tidak menggunakan pakaian yang sesuai peraturan sekolah (ukuran, model, jenis bahan dsb), salah satunya baju dikeluarkan", tier: 2, tierLabel: "Tingkat II", pembinaan: "Seragam disita, diinformasikan ke Walas dan OTM, murid diarahkan untuk membeli seragam yang sesuai dengan ketentuan di Koperasi Sekolah", pic: "Guru Mapel, Piket" },
+      { id: "B3b", cat: "B. Seragam Sekolah dan Pakaian", name: "Ketentuan jaket/sweater: b. Menggunakan jaket/sweater di kelas/di lingkungan sekolah tanpa keterangan sakit", tier: 0, tierLabel: "Tingkat 0 (Pembinaan Langsung)", pembinaan: "Jaket harus dilepas dan tidak dikenakan lagi pada saat KBM", pic: "Piket / Guru Mapel" },
+      { id: "B4", cat: "B. Seragam Sekolah dan Pakaian", name: "Menggunakan sepatu high heels / flat shoes", tier: 1, tierLabel: "Tingkat I", pembinaan: "Sepatu disita dan diambil oleh orang tua dengan perjanjian tidak dipakai lagi ke sekolah", pic: "Piket, Wali Kelas, Tanse" },
+      { id: "B5", cat: "B. Seragam Sekolah dan Pakaian", name: "Tidak menggunakan sepatu tanpa izin", tier: 1, tierLabel: "Tingkat I", pembinaan: "Tidak boleh mengikuti KBM", pic: "Piket, Guru Mapel, Wali Kelas" },
+      { id: "B6", cat: "B. Seragam Sekolah dan Pakaian", name: "Tidak memakai peci saat shalat jamaah di sekolah / kegiatan sekolah", tier: 1, tierLabel: "Tingkat I", pembinaan: "Diberikan pembinaan oleh Sie Keagamaan", pic: "Sie Keagamaan, Tanse" },
+
+      // C. Kepribadian
+      { id: "C1", cat: "C. Kepribadian", name: "Murid (putera) mengenakan perhiasan gelang, cincin, kalung, anting, bando, slayer", tier: 1, tierLabel: "Tingkat I", pembinaan: "Disita dan tidak dikembalikan", pic: "Piket, Guru Mapel, Walas, Tanse" },
+      { id: "C2", cat: "C. Kepribadian", name: "Murid putri membawa dan atau mengenakan pewarna bibir, maskara, eye liner, blush on, sambung bulu mata dll", tier: 1, tierLabel: "Tingkat I", pembinaan: "Disita dan tidak dikembalikan / dibersihkan", pic: "Piket, Guru, Tanse, Walas" },
+      { id: "C3", cat: "C. Kepribadian", name: "Melukis, mewarnai, menggambar, tindik (khusus murid putera) pada bagian tubuh (bertato di kulit / alis dan berkutek di kuku) baik temporary maupun permanen", tier: 2, tierLabel: "Tingkat II", pembinaan: "Menghilangkan gambar tersebut, tidak boleh mengikuti KBM jika belum bersih", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C4", cat: "C. Kepribadian", name: "Mengecat rambut atau mewarnai rambut baik temporary maupun permanen (murid putra)", tier: 1, tierLabel: "Tingkat I", pembinaan: "Diberikan pembinaan oleh Walas dan dikembalikan ke warna asli", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C5", cat: "C. Kepribadian", name: "Murid laki-laki yang potongan rambutnya tidak sesuai dengan ketentuan (menyentuh alis, telinga dan kerah baju serta tidak proporsional)", tier: 1, tierLabel: "Tingkat I", pembinaan: "Langsung dipotong oleh guru / pergi ke barbershop terdekat", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C6", cat: "C. Kepribadian", name: "Tidak jujur dalam pembayaran di kantin, toko ATK dan atau warjur", tier: 2, tierLabel: "Tingkat II", pembinaan: "Langsung dikomunikasikan ke OTM untuk dilunasi sebagai syarat mengikuti KBM", pic: "Piket, Wali Kelas" },
+      { id: "C7", cat: "C. Kepribadian", name: "Melakukan pungli dan atau pemerasan (Kolekan) terhadap peserta didik atau pihak lain", tier: 5, tierLabel: "Maksimal Tingkat V", pembinaan: "Diberikan pembinaan oleh Wali Kelas, Tanse, BK, Pimpinan Sekolah", pic: "Wali Kelas, Tanse, BK, Pimpinan Sekolah" },
+      { id: "C8", cat: "C. Kepribadian", name: "Melakukan penghinaan terhadap lembaga sekolah disengaja maupun tidak disengaja dilakukan di dalam maupun di luar sekolah di media apapun", tier: 3, tierLabel: "Tingkat III", pembinaan: "Diberikan pembinaan oleh Wali Kelas, Tanse, BK, Pimpinan Sekolah dan Yayasan", pic: "Wali Kelas, Tanse, BK, Pimpinan Sekolah, Yayasan" },
+      { id: "C9", cat: "C. Kepribadian", name: "Melakukan perjudian di dalam ataupun diluar lingkungan sekolah, termasuk diantaranya taruhan dalam bentuk apapun", tier: 5, tierLabel: "Maksimal Tingkat V", pembinaan: "Diberikan pembinaan oleh Wali Kelas, Tanse, BK, Pimpinan Sekolah", pic: "Wali Kelas, Tanse, BK, Pimpinan Sekolah" },
+      { id: "C10", cat: "C. Kepribadian", name: "Berkomunikasi (lisan dan atau tulisan) yang menghina, kotor dan atau tidak sopan kepada Pimpinan Yayasan, Kepala Sekolah, Wakil Kepala Sekolah, Guru, Karyawan, Mitra atau tamu sekolah", tier: 3, tierLabel: "Tingkat III", pembinaan: "Diberikan pembinaan oleh Wali Kelas, Tanse, BK, Pimpinan Sekolah dan Yayasan", pic: "Piket, Wali Kelas, Tanse, BK, Yayasan" },
+      { id: "C11", cat: "C. Kepribadian", name: "Berkomunikasi (lisan dan atau tulisan) yang menghina, kotor dan atau tidak sopan kepada sesama murid", tier: 3, tierLabel: "Maksimal Tingkat III", pembinaan: "Rekomendasi kepada OTM untuk dibina lebih lanjut (Terapi, dll)", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C12", cat: "C. Kepribadian", name: "Melakukan perbuatan yang tidak sopan kepada Pimpinan Yayasan, Kepala Sekolah, Wakil Kepala Sekolah, Guru, Karyawan atau Tamu Sekolah", tier: 4, tierLabel: "Tingkat IV", pembinaan: "Diberikan pembinaan oleh Wali Kelas, Tanse, BK, Pimpinan Sekolah dan Yayasan", pic: "Piket, Wali Kelas, Tanse, BK, Pimpinan Sekolah dan Yayasan" },
+      { id: "C13", cat: "C. Kepribadian", name: "Melakukan pencurian", tier: 5, tierLabel: "Maksimal Tingkat V", pembinaan: "Diberikan pembinaan oleh Wali Kelas, Tanse, BK", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C14a", cat: "C. Kepribadian", name: "Melakukan pemalsuan tanda tangan: a. Kepala Sekolah / Wakil Kepala Sekolah", tier: 3, tierLabel: "Tingkat III", pembinaan: "Guru mengarahkan murid menulis istigfar empat ratus kali (400) di kertas HVS", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C14b", cat: "C. Kepribadian", name: "Melakukan pemalsuan tanda tangan: b. Wali Kelas, Guru, Karyawan Sekolah", tier: 2, tierLabel: "Tingkat II", pembinaan: "Guru mengarahkan murid menulis istigfar tiga ratus kali (300) di kertas HVS", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C14c", cat: "C. Kepribadian", name: "Melakukan pemalsuan tanda tangan: c. Orang Tua / Wali Murid", tier: 2, tierLabel: "Tingkat II", pembinaan: "Guru mengarahkan murid menulis istigfar dua ratus kali (200) di kertas HVS", pic: "Piket, Wali Kelas, Tanse, BK" },
+      { id: "C14d", cat: "C. Kepribadian", name: "Melakukan pemalsuan tanda tangan: d. Sesama Peserta Didik", tier: 1, tierLabel: "Tingkat I", pembinaan: "Guru mengarahkan murid menulis istigfar seratus kali (100) di kertas HVS", pic: "Wali Kelas" },
+      { id: "C15a", cat: "C. Kepribadian", name: "Melakukan perbuatan asusila: a. Berkhalwat (berduaan) di lingkungan sekolah dan kegiatan yang diadakan oleh sekolah di area yang sunyi/sepi/tertutup", tier: 5, tierLabel: "Tingkat V", pembinaan: "Pembinaan oleh Walas dan Sie Keagamaan", pic: "Piket, Wali Kelas, Tanse, BK, Sie Keagamaan dan guru yang menemukan kejadian" },
+      { id: "C15b", cat: "C. Kepribadian", name: "Melakukan perbuatan asusila: b. Berdua-duaan antara laki-laki dan perempuan yang bukan mukhrim di tempat umum/ramai, termasuk diantaranya temuan dari sosial media", tier: 5, tierLabel: "Tingkat V", pembinaan: "Pembinaan oleh Walas dan Sie Keagamaan", pic: "Piket, Wali Kelas, Tanse, BK, Sie Keagamaan dan guru yang menemukan kejadian" },
+      { id: "C16", cat: "C. Kepribadian", name: "Pacaran sesama jenis", tier: 5, tierLabel: "Tingkat V", pembinaan: "Diberikan pembinaan oleh Walas dan diinformasikan ke orang tua", pic: "Piket, Wali Kelas, Tanse, BK, Sie Keagamaan dan guru yang menemukan kejadian" },
+      { id: "C17", cat: "C. Kepribadian", name: "Perbuatan zina dan mesum (berhubungan intim layaknya suami istri) termasuk di antaranya berciuman, berpelukan, meraba anggota tubuh yang terlarang dan sejenisnya di dalam atau di luar lingkungan sekolah dan kegiatan yang diadakan di sekolah", tier: 5, tierLabel: "Tingkat V", pembinaan: "Pembinaan oleh Walas, Sie Keagamaan, BK, Tanse, dan Pimpinan Sekolah", pic: "Piket, Wali Kelas, Tanse, BK, Sie Keagamaan dan Pimpinan Sekolah" }
+    ];
+
+    // =========================================================================
+    // 4. DATABASE 157 MURID & WALI KELAS PER ROMBEL (NPSN: 69977033)
+    // =========================================================================
+    const STORAGE_STUDENTS_KEY = 'ebkm_smaia19_students_v3_clean';
+    const STORAGE_PROOFS_KEY = 'ebkm_smaia19_proofs_v3_clean';
+
+    const WALAS_BY_CLASS = {
+      '11 A': 'Pak Cepi Cahyadi, M.Pd.',
+      '11 B': 'Bu Hj. Elvira Rosanti Aisiyah, S.Pd.',
+      '11 C': 'Bu Siti Irma Fatimah, S.Pd.',
+      '11 D': 'Bu Arlan Ronauli T, S.Pd.',
+      '11 E': 'Pak Sendi Kurniawan, S.Pd.'
+    };
+
+    const RAW_STUDENTS_157 = [
+      // Kelas 11 A (35 murid)
+      { nisn: "3093111415", name: "ADFI FATHAN SIREGAR", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0095147700", name: "Aimar Fadlin Sumawiredja", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0119427631", name: "AKHDAN HABIBI ISMAIL", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109947915", name: "Aryavista Febrian Kartobi", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101110216", name: "CHOKY TANURI", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106734684", name: "Daanish Esqhy Permadi", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102061914", name: "Denendra Adiyatma Kurniawan", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0097254560", name: "Derril Nizar Rabbani Edwar", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0108805065", name: "Farrel Asshadil Adzam", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102617905", name: "Fathi Habibi", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106794069", name: "Gathansyah Raffa Radian", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102087482", name: "Ghisan Fara Disen", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0092481557", name: "HIBBAN MUHAMMAD RASYID RUSIANDI", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0107634871", name: "Ibrahim Munif Hidayat", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102794349", name: "Muhammad Aldhan Nayaka Permata", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0098263977", name: "Muhammad Dewantara Putra Guntur", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104603110", name: "MUHAMMAD FARHAIN ALFARISI", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0091328938", name: "Muhammad Habibi Nazar", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0097888069", name: "Muhammad Haikal Athaufa Sasmito", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105194336", name: "Muhammad Nabil Ghaissan Al Hurriy", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0097590802", name: "Muhammad Rabbiu Arhaburizqi", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0095956524", name: "MUHAMMAD RADITYA CAESSARIO MOESBENI", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105820477", name: "Naufal Ammar Zaidan", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102792502", name: "RAAKAAN GALLANTRY", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102750491", name: "RAFIE AULIA DANENDRA", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0084219813", name: "RAJATA AHMAD FARISI", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105720955", name: "Rakha Syahim Baihaqi", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101416865", name: "RASHAD MUHAMMAD WIRATMAJA NUGRAHA", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0099504532", name: "Ressyah Sofian Arisaputra", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105077324", name: "Reyza Khalid Pratama", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106955172", name: "RIVAN ADITYA MUHAMMAD NUR", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0094986615", name: "Shidqi Azizan Nurwidiastono", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0099853051", name: "SYAFA ANTARES PERDANA", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101056321", name: "TSABATH IBRAHIM ALGHIFARI", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105874388", name: "Zifa Brasmara Putra Nursi Bayhackie", kelas: "11 A", jadwal: "Kamis, 26 Nov 2026" },
+
+      // Kelas 11 B (35 murid)
+      { nisn: "0103429897", name: "AISYAH RAMADHANI", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109444105", name: "ANDARU MANGGALA ADHIKARI", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109806433", name: "Andika Ramadhan Putra Laksana", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103210804", name: "ANINDYA NOVAALYA RENOWIYARTI", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104536089", name: "ANINDYA PUTRI NASUTION", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0112018879", name: "AZKA FATHURRAHMAN", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104122491", name: "AZKA KAIHAN SOTYANDRIYO", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109807425", name: "AZMAN FITRA RAMADHAN", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0108913012", name: "Callysta Widya Bayuningtyas", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106353212", name: "Daffa Fajar Gunawan", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109385214", name: "DAFFI NOUFAL AGASTYA", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103182732", name: "DARIO BRAMANTIO", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106057707", name: "Davin Athareza Sofian", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0108400470", name: "Dhania Aisha Putri Fathony", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0107184883", name: "DIERA PANDYA KINANTHI", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104274476", name: "Fabian Kenrashad Alesi", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103289486", name: "Gavin Rizky Adliriady", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0094045531", name: "Idzhar Ahmad Fauzan Ramadhan", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109681890", name: "Lynnch Taydo Djumri", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109871385", name: "Mohamad Diaz Purnama", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0093983294", name: "MUHAMMAD ATHAAR ISLAMI", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109206626", name: "Muhammad Fatih Arkan", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0091115785", name: "MUHAMMAD FIKO ARDYANSYAH", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104662603", name: "MUHAMMAD ZACHARY FILIO RANSI", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0088530972", name: "Nafis Dzu Khairil Muna", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109887512", name: "Nizam Hakim Wibisono", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105904585", name: "Pratamma Ramadhan Wibisono", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0108400563", name: "Priatama Agena Pisesa", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101172578", name: "Raeesa Azkia Ma'ani", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104239823", name: "Raka Wirasena Hasibuan", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109643425", name: "Rezky Atthar Putra", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0094873310", name: "Ridhan Aulia Indrawan", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "3110397646", name: "Salman Khaizuran Nabil Handoyo", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0095385165", name: "Wirga Linggawira", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102176141", name: "Wisnu Althaf Barent", kelas: "11 B", jadwal: "Kamis, 26 Nov 2026" },
+
+      // Kelas 11 C (30 murid)
+      { nisn: "0098647168", name: "Ahmad Jalu Prakoso", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105834263", name: "ANEYLA AISYAH ARIEF", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0092330849", name: "Ardhanareswari Agiriya Citra Bramantyo", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104653234", name: "Areta Mya Zahida", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105401944", name: "Artika Lintang Wiguno", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102123964", name: "ASTRELLA RIFTIN AZARIA", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0094717290", name: "Calista Zahra Putri Dafini", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0091301525", name: "Daisy Anestya Nur Aisyah", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0091426595", name: "DESTYA ANGGRAENI", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0093874747", name: "HAFIDZ RAMADHAN NABIL PRATAMA", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106779454", name: "Hanan Abdullah Baflah", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104609700", name: "HISYAM MAHFUZHA ELAIS", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0099771397", name: "KHANSA ARIBAH HANAN PURWANTO", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104000138", name: "Le' Ilani Audrey Phalosa. G", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0107476420", name: "Maritza Khanza Al Shaleha", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109734454", name: "Marsya Razzaq", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106493356", name: "Muhammad Athallah Thariq Prakoso", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0095208265", name: "MUHAMMAD NOORCALYPHA AIRILBASYAR", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103507756", name: "MUTIARA ANAN NAJIB AQILAH", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105695394", name: "Nayla Kandia Mahdi", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0099418023", name: "QUINEISYA ARIBA JANETA", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109605431", name: "RAFA ABQARY ALZAM PAYAPO", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0095322103", name: "RAFAEL HIDAYAT", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "3106557906", name: "REFASYA FELICIA SINENSA NANJIAS", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0092496586", name: "Rifqi Nail Endryant Caesera", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "3092712896", name: "RINDJANI NUGRAHA ZILVIANIAJI", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0091880223", name: "Salsabila Aurora Mita Putri Inda Sani", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101443202", name: "Salwa Zalikha Nur Hafizah", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103634246", name: "Sarah Naurinnisa Artanti", kelas: "11 C", jadwal: "Selasa, 24 Nov 2026" },
+      { nisn: "0102585508", name: "SASCHA FARAZ DARMADI", kelas: "11 C", jadwal: "Kamis, 26 Nov 2026" },
+
+      // Kelas 11 D (29 murid)
+      { nisn: "0106088081", name: "Abila Zauhair Adilaga", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0107742635", name: "Abrar Fachry", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109899655", name: "Aisha Putri Adriansyah", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0081847906", name: "ALISHYA PUTRI AULIA", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106522827", name: "ALMAYRA ZIVANNA BINTANG", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106161929", name: "ALVARO PRASHADA SOEBANDONO", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104404983", name: "Aqyllah Vika Amaliyah Marham", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105730370", name: "ATHIYYA PEVITA AYUNDA", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102337227", name: "AZZAHRA AYUNINDITA ARIFFA", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109703127", name: "FARRADINA ALLYSA AZ ZAHRAH", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105966224", name: "FAUSTINE NABILAH NUR WAHYUDI", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109090143", name: "Fiorenza Emery Santika", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0098371602", name: "Ghani Farras Berlin", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0098322824", name: "Hikaru Razaputra Subhono", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0091586809", name: "Kayla Shamayra", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0095104176", name: "KHAIRUNISA AYU LATHIFAH", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105273503", name: "Kimora Aqila Firdaus", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103699009", name: "MEDINA RAHMA PRIYONGGO", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0099666515", name: "MOHAMMAD DEVANO DIMAS ARYATAMA", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0108962892", name: "Muhammad Attaullah Maula Ahza", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104890518", name: "Muhammad Fathir Adha", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101355141", name: "MUHAMMAD RIDHO FADLI", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103330925", name: "Najmah Aleesya Ananta Putri G.A", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0097337954", name: "Nasya Safwa Az Zahra", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0097660038", name: "Naura Gadis Athaya Tamher", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0119594281", name: "NESYA SABINA SALSABILA", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0097546035", name: "RADINKA HABIBA FAHRIZKI", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0107054574", name: "Rafasya Fakhri Aji", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0108191418", name: "Rayhal Hussein", kelas: "11 D", jadwal: "Kamis, 26 Nov 2026" },
+
+      // Kelas 11 E (28 murid)
+      { nisn: "0109111153", name: "Alana Ramadhani Putria Henryasti", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106410729", name: "ASYFA KIRAN PADMASARI", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102891161", name: "Attaya Faith Adyanta", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102101674", name: "Ayesha Lituhayu Sasikirana", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0103051090", name: "Ayesha Zhivane Medina", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0092139546", name: "AZZEHERA CALISTADAFI", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "3108671965", name: "Brigitha Tamimmah Nadhi", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109392864", name: "Dzikra Nur Sa'iid", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0108034885", name: "Farah Cantiqa", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0116630836", name: "FARRAS ANANDYA HAYFA PUTRA", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "3096824756", name: "Haidar Abdurrahman Mumtaz", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0087921636", name: "HAVIDUL ILMI", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0091283679", name: "Hawraa Aiman", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0104042123", name: "Keanna Dewi Haiqa", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101137022", name: "Keisya Amira Putri Suciono", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0095911513", name: "Kevin Yula Pratama", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0102300182", name: "Khairunisa Ardika Aurelia", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106774890", name: "Makayla Azkadina Pratama", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109465861", name: "MUCHAMMAD ALFAROUQ", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0098423916", name: "MUHAMMAD DAFFA FARISI", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0093294425", name: "MUHAMMAD SYAWAL", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109335531", name: "Neva Kineisha Alima", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0101870099", name: "Nurmaulida Quincy Azzahra", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0109401829", name: "Raden Farrel Andro Wiratama", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0098929130", name: "Raisya Nur Alifia Bremi", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "3102915017", name: "Rasya Adhika Putra", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0106212865", name: "RAYYANA SAFA TANISHA SUGIONO", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" },
+      { nisn: "0105231839", name: "Rifqy Putra Wirana", kelas: "11 E", jadwal: "Kamis, 26 Nov 2026" }
+    ];
+
+    function buildDefaultStudents() {
+      return RAW_STUDENTS_157.map((item) => ({
+        id: item.nisn,
+        nisn: item.nisn,
+        npsn: "69977033",
+        name: item.name,
+        kelas: item.kelas,
+        jadwal: item.jadwal,
+        walas: WALAS_BY_CLASS[item.kelas] || "Wali Kelas SMAIA 19",
+        konferensiCount: 0,
+        records: []
+      }));
+    }
+
+    function buildDefaultProofs() {
+      return [];
+    }
+
+    function loadStudentsFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_STUDENTS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === RAW_STUDENTS_157.length) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const init = buildDefaultStudents();
+      saveStudentsToStorage(init);
+      return init;
+    }
+
+    function loadProofsFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PROOFS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      const init = buildDefaultProofs();
+      saveProofsToStorage(init);
+      return init;
+    }
+
+    function saveStudentsToStorage(list) {
+      try { localStorage.setItem(STORAGE_STUDENTS_KEY, JSON.stringify(list || appState.students)); } catch (e) {}
+    }
+
+    function saveProofsToStorage(list) {
+      try { localStorage.setItem(STORAGE_PROOFS_KEY, JSON.stringify(list || appState.proofSubmissions)); } catch (e) {}
+    }
+
+    let uploadedFileBuffer = null;
+
+    let appState = {
+      role: 'murid',
+      loginRoleTab: 'murid',
+      activeStudentId: '3093111415',
+      currentPage: 'home',
+      students: loadStudentsFromStorage(),
+      proofSubmissions: loadProofsFromStorage()
+    };
+
+    // =========================================================================
+    // 5. INITIALIZATION & MANUAL LOGIN VALIDATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      filterInputStudents();
+      populateViolationDropdown();
+      renderFullEbookDocument();
+    });
+
+    function selectLoginRole(role) {
+      appState.loginRoleTab = role;
+      const tabGuru = document.getElementById('tabRoleGuru');
+      const tabMurid = document.getElementById('tabRoleMurid');
+      const idLabel = document.getElementById('loginIdLabel');
+      const idInput = document.getElementById('loginIdInput');
+      const passInput = document.getElementById('loginPassInput');
+      const credHint = document.getElementById('loginCredentialHint');
+      const errBox = document.getElementById('loginErrorBox');
+
+      idInput.value = "";
+      passInput.value = "";
+      errBox.classList.add('hidden');
+
+      if (role === 'guru') {
+        tabGuru.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-emerald-800 shadow-sm";
+        tabMurid.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+        idLabel.textContent = "Username Guru / Wali Kelas / Tanse";
+        idInput.placeholder = "Ketik Username Guru";
+        passInput.placeholder = "Masukkan kata sandi guru";
+        credHint.innerHTML = 'Masukkan <strong>Username Guru / Tim Tanse</strong> dan kata sandi resmi untuk mengelola BPKM.';
+      } else {
+        tabMurid.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-emerald-800 shadow-sm";
+        tabGuru.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+        idLabel.textContent = "NISN Murid (10 Digit)";
+        idInput.placeholder = "Ketik NISN Anda (contoh: 10 digit angka)";
+        passInput.placeholder = "Masukkan kata sandi";
+        credHint.innerHTML = 'Gunakan <strong>NISN pribadi</strong> yang terdaftar pada kelas 11 A – 11 E dan kata sandi standar sekolah.';
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById('loginPassInput');
+      const eyeIcon = document.getElementById('passEyeIcon');
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        eyeIcon.className = 'fa-solid fa-eye-slash';
+      } else {
+        passInput.type = 'password';
+        eyeIcon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function showLoginError(msg) {
+      const errBox = document.getElementById('loginErrorBox');
+      const errText = document.getElementById('loginErrorText');
+      errText.textContent = msg;
+      errBox.classList.remove('hidden');
+      showToast(msg, 'error');
+    }
+
+    function handleManualLogin(e) {
+      e.preventDefault();
+      const rawUser = document.getElementById('loginIdInput').value.trim();
+      const rawPass = document.getElementById('loginPassInput').value.trim();
+      const errBox = document.getElementById('loginErrorBox');
+      errBox.classList.add('hidden');
+
+      if (appState.loginRoleTab === 'guru') {
+        if (rawUser !== '12345' || rawPass !== '12345') {
+          showLoginError("Akses Ditolak! Username atau kata sandi Guru / Tanse salah.");
+          return;
+        }
+        enterApp('guru');
+      } else {
+        if (!rawUser) {
+          showLoginError("Silakan ketik NISN Anda terlebih dahulu.");
+          return;
+        }
+        const matchedStudent = appState.students.find(s => s.nisn === rawUser);
+        if (!matchedStudent) {
+          showLoginError("Akses Ditolak! NISN tidak ditemukan dalam database murid kelas 11 A – 11 E.");
+          return;
+        }
+        if (rawPass !== '12345') {
+          showLoginError("Akses Ditolak! Kata sandi yang Anda masukkan salah.");
+          return;
+        }
+        appState.activeStudentId = matchedStudent.id;
+        enterApp('murid');
+      }
+    }
+
+    function enterApp(role) {
+      appState.role = role;
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+
+      const roleBadge = document.getElementById('roleBadgeHeader');
+      const headerName = document.getElementById('headerUserName');
+      const headerSub = document.getElementById('headerUserSub');
+      const navInput = document.getElementById('nav-input');
+      const mnavInput = document.getElementById('mnav-input');
+      const navPemutihanSiswa = document.getElementById('nav-pemutihan-siswa');
+      const mnavPemutihanSiswa = document.getElementById('mnav-pemutihan-siswa');
+      const navHomeLabel = document.getElementById('navHomeLabel');
+      const mnavHomeLabel = document.getElementById('mnavHomeLabel');
+
+      if (role === 'guru') {
+        roleBadge.textContent = "Guru / Walas / Tanse";
+        roleBadge.className = "px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/30";
+        headerName.textContent = "Guru & Tim Tanse";
+        headerSub.textContent = "SMAIA 19 Ciracas • NPSN 69977033";
+        navHomeLabel.textContent = "Home & Verifikasi Pemutihan";
+        mnavHomeLabel.textContent = "Home";
+        navInput.classList.remove('hidden');
+        mnavInput.classList.remove('hidden');
+        navPemutihanSiswa.classList.add('hidden');
+        mnavPemutihanSiswa.classList.add('hidden');
+      } else {
+        const st = getActiveStudent();
+        roleBadge.textContent = "Akun Murid";
+        roleBadge.className = "px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+        headerName.textContent = st.name;
+        headerSub.textContent = `${st.kelas} • NISN ${st.nisn}`;
+        navHomeLabel.textContent = "Home (Catatan & Status)";
+        mnavHomeLabel.textContent = "Home";
+        navInput.classList.add('hidden');
+        mnavInput.classList.add('hidden');
+        navPemutihanSiswa.classList.remove('hidden');
+        mnavPemutihanSiswa.classList.remove('hidden');
+      }
+
+      switchPage('home');
+      const welcomeName = role === 'guru' ? 'Guru / Tim Tanse' : getActiveStudent().name;
+      showToast(`Selamat datang, ${welcomeName}!`, 'success');
+    }
+
+    function logout() {
+      document.getElementById('loginIdInput').value = "";
+      document.getElementById('loginPassInput').value = "";
+      document.getElementById('loginErrorBox').classList.add('hidden');
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION CONTROLLER
+    // =========================================================================
+    function switchPage(page) {
+      if (page === 'input' && appState.role !== 'guru') {
+        page = 'home';
+      }
+      if (page === 'pemutihan-siswa' && appState.role !== 'murid') {
+        page = 'home';
+      }
+      appState.currentPage = page;
+
+      document.getElementById('page-home-siswa').classList.add('hidden');
+      document.getElementById('page-pemutihan-siswa').classList.add('hidden');
+      document.getElementById('page-home-guru').classList.add('hidden');
+      document.getElementById('page-input').classList.add('hidden');
+      document.getElementById('page-ebook').classList.add('hidden');
+
+      ['home', 'pemutihan-siswa', 'input', 'ebook'].forEach(p => {
+        const dNav = document.getElementById(`nav-${p}`);
+        const mNav = document.getElementById(`mnav-${p}`);
+        if (dNav) {
+          const isHidden = dNav.classList.contains('hidden');
+          dNav.className = `${isHidden ? 'hidden ' : ''}nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 ${
+            p === page ? 'bg-emerald-700 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+          }`;
+        }
+        if (mNav) {
+          const isHidden = mNav.classList.contains('hidden');
+          mNav.className = `${isHidden ? 'hidden ' : ''}mnav-btn py-2.5 text-xs font-bold flex flex-col items-center gap-1 ${
+            p === page ? 'text-amber-400 border-b-2 border-amber-400' : 'text-slate-300'
+          }`;
+        }
+      });
+
+      if (page === 'home') {
+        if (appState.role === 'guru') {
+          document.getElementById('page-home-guru').classList.remove('hidden');
+          renderGuruHome();
+        } else {
+          document.getElementById('page-home-siswa').classList.remove('hidden');
+          renderSiswaHome();
+        }
+      } else if (page === 'pemutihan-siswa') {
+        document.getElementById('page-pemutihan-siswa').classList.remove('hidden');
+        renderSiswaPemutihanPage();
+      } else if (page === 'input') {
+        document.getElementById('page-input').classList.remove('hidden');
+        filterInputStudents();
+        onViolationTypeChange();
+      } else if (page === 'ebook') {
+        document.getElementById('page-ebook').classList.remove('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getActiveStudent() {
+      return appState.students.find(s => s.id === appState.activeStudentId) || appState.students[0];
+    }
+
+    function formatTierLabel(tier) {
+      const map = {
+        0: 'Tingkat 0',
+        1: 'Tingkat I',
+        2: 'Tingkat II',
+        3: 'Tingkat III',
+        4: 'Tingkat IV',
+        5: 'Tingkat V'
+      };
+      return map[tier] !== undefined ? map[tier] : `Tingkat ${tier}`;
+    }
+
+    function getTierBadgeClass(tier) {
+      const map = {
+        0: 'bg-slate-200 text-slate-800 border border-slate-300',
+        1: 'bg-emerald-100 text-emerald-800',
+        2: 'bg-teal-100 text-teal-800',
+        3: 'bg-amber-100 text-amber-800',
+        4: 'bg-orange-100 text-orange-800',
+        5: 'bg-rose-100 text-rose-800'
+      };
+      return map[tier] || 'bg-slate-100 text-slate-800';
+    }
+
+    // =========================================================================
+    // 7. PERHITUNGAN TINGKAT PELANGGARAN & PROSEDUR PEMUTIHAN
+    //    (Catatan Tingkat 0 tidak masuk hitungan akumulasi sanksi Tingkat I–V)
+    // =========================================================================
+    function calculateStudentStats(student) {
+      const activeRecords = student.records.filter(r => !r.cleared);
+      const counts = {
+        t0: 0, t1: 0, t2: 0, t3: 0, t4: 0, t5: 0,
+        konferensiCount: student.konferensiCount || 0
+      };
+
+      activeRecords.forEach(r => {
+        if (r.tier === 0) counts.t0 += r.count;
+        if (r.tier === 1) counts.t1 += r.count;
+        if (r.tier === 2) counts.t2 += r.count;
+        if (r.tier === 3) counts.t3 += r.count;
+        if (r.tier === 4) counts.t4 += r.count;
+        if (r.tier === 5) counts.t5 += r.count;
+      });
+
+      let highestProcedure = null;
+      for (let i = HANDLING_PROCEDURES.length - 1; i >= 0; i--) {
+        if (HANDLING_PROCEDURES[i].check(counts)) {
+          highestProcedure = HANDLING_PROCEDURES[i];
+          break;
+        }
+      }
+
+      const losesApresiasi = (
+        counts.t1 >= 6 ||
+        counts.t2 >= 4 ||
+        counts.t3 >= 3 ||
+        counts.t4 >= 2 ||
+        counts.t5 >= 1
+      );
+
+      return { counts, highestProcedure, losesApresiasi, activeRecords };
+    }
+
+    // =========================================================================
+    // 8. RENDER HOME MURID & INPUT BUKTI PEMUTIHAN
+    // =========================================================================
+    function renderSiswaHome() {
+      const student = getActiveStudent();
+      const { counts, highestProcedure, losesApresiasi } = calculateStudentStats(student);
+
+      const initials = student.name.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+      document.getElementById('siswaAvatar').textContent = initials;
+      document.getElementById('siswaNameDisplay').textContent = student.name;
+      document.getElementById('siswaClassDisplay').textContent = `Kelas ${student.kelas}`;
+      document.getElementById('siswaNisnDisplay').textContent = `NISN: ${student.nisn}`;
+      document.getElementById('siswaWalasDisplay').textContent = `Wali Kelas: ${student.walas}`;
+      document.getElementById('siswaMetaDisplay').textContent = `NPSN: 69977033 • Jadwal Pelaksanaan: ${student.jadwal}`;
+
+      const apBadge = document.getElementById('siswaApresiasiBadge');
+      if (losesApresiasi) {
+        apBadge.textContent = "Tertahan (Pasal 14)";
+        apBadge.className = "px-3 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700";
+      } else {
+        apBadge.textContent = "Berhak Menerima";
+        apBadge.className = "px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800";
+      }
+
+      const tierNote = document.getElementById('siswaTier0Note');
+      tierNote.textContent = counts.t0 > 0
+        ? `Catatan Tingkat 0: ${counts.t0}x (Pembinaan Awal) • Ambang Batas Apresiasi: T1<6, T2<4, T3<3, T4<2, T5<1`
+        : `Ambang Batas Apresiasi: T1<6, T2<4, T3<3, T4<2, T5<1`;
+
+      const tiers = [
+        { label: 'Tingkat I', count: counts.t1, limit: 6, desc: 'Batas Apresiasi: 6x' },
+        { label: 'Tingkat II', count: counts.t2, limit: 4, desc: 'Batas Apresiasi: 4x' },
+        { label: 'Tingkat III', count: counts.t3, limit: 3, desc: 'Batas Apresiasi: 3x' },
+        { label: 'Tingkat IV', count: counts.t4, limit: 2, desc: 'Batas Apresiasi: 2x' },
+        { label: 'Tingkat V', count: counts.t5, limit: 1, desc: 'Batas Apresiasi: 1x' }
+      ];
+
+      document.getElementById('siswaTierCardsGrid').innerHTML = tiers.map(t => {
+        const isReached = t.count >= t.limit;
+        const pct = Math.min(100, Math.round((t.count / t.limit) * 100));
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border ${isReached ? 'border-rose-300 ring-2 ring-rose-500/10' : 'border-slate-200'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider ${isReached ? 'text-rose-700' : 'text-slate-500'}">${t.label}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isReached ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-500'}">${isReached ? 'Tercapai' : 'Aktif'}</span>
+            </div>
+            <div class="my-2.5 flex items-baseline gap-1.5">
+              <span class="text-3xl font-extrabold ${isReached ? 'text-rose-600' : 'text-slate-900'}">${t.count}</span>
+              <span class="text-xs font-semibold text-slate-400">kali</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-1">
+              <div class="h-full rounded-full ${isReached ? 'bg-rose-500' : 'bg-emerald-600'}" style="width: ${pct}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500">${t.desc}</p>
+          </div>
+        `;
+      }).join('');
+
+      const card = document.getElementById('siswaPemutihanCard');
+      const banner = document.getElementById('siswaPemutihanBanner');
+      if (highestProcedure) {
+        card.className = "bg-white rounded-2xl shadow-sm border-2 border-amber-400 overflow-hidden";
+        banner.className = highestProcedure.level >= 5
+          ? "bg-gradient-to-r from-rose-950 to-rose-800 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2"
+          : "bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-800 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2";
+        document.getElementById('siswaProsedurTitle').textContent = highestProcedure.title;
+        document.getElementById('siswaProsedurBadge').textContent = `Tahap ${highestProcedure.level} Aktif`;
+        document.getElementById('siswaProsedurTrigger').textContent = highestProcedure.triggerDesc;
+        document.getElementById('siswaProsedurHandler').textContent = highestProcedure.handler;
+        document.getElementById('siswaProsedurPemutihan').textContent = highestProcedure.pemutihan;
+      } else {
+        card.className = "bg-white rounded-2xl shadow-sm border-2 border-emerald-200 overflow-hidden";
+        banner.className = "bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-800 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2";
+        document.getElementById('siswaProsedurTitle').textContent = "Status Kedisiplinan Baik / Belum Terkena Sanksi Akumulasi";
+        document.getElementById('siswaProsedurBadge').textContent = "Aman";
+        document.getElementById('siswaProsedurTrigger').textContent = `Saat ini: ${counts.t0}x T0, ${counts.t1}x T1, ${counts.t2}x T2, ${counts.t3}x T3, ${counts.t4}x T4, ${counts.t5}x T5`;
+        document.getElementById('siswaProsedurHandler').textContent = `Pembinaan Preventif (${student.walas})`;
+        document.getElementById('siswaProsedurPemutihan').textContent = "Belum mencapai batas akumulasi Prosedur Penanganan Level 1 (6x Tingkat I). Jika memiliki catatan pembinaan awal (Tingkat 0) atau pembinaan langsung, ananda tetap dapat mengunggah bukti penyelesaiannya melalui menu Input Bukti Pemutihan.";
+      }
+
+      document.getElementById('siswaTotalRecordBadge').textContent = `${student.records.length} Catatan`;
+      const listEl = document.getElementById('siswaViolationList');
+      if (student.records.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-xl">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-800">Tidak Ada Catatan Pelanggaran</p>
+            <p class="text-xs text-slate-500 mt-1">Alhamdulillah, catatan BPKM ananda bersih.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = student.records.slice().reverse().map(rec => {
+          const vInfo = VIOLATION_CATALOG.find(v => v.id === rec.violationId) || {
+            name: 'Pelanggaran Tata Tertib',
+            pembinaan: 'Pembinaan oleh Wali Kelas',
+            pic: 'Wali Kelas'
+          };
+          const pembinaanText = rec.customPembinaan || vInfo.pembinaan;
+          const picText = rec.customPic || vInfo.pic;
+          return `
+            <div class="p-5 ${rec.cleared ? 'opacity-65 bg-slate-50' : ''}">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold ${getTierBadgeClass(rec.tier)}">
+                  ${formatTierLabel(rec.tier)} (${rec.count}x)
+                </span>
+                <span class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${rec.date}</span>
+                ${rec.cleared ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>Sudah Diputihkan</span>' : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Aktif</span>'}
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-2 ${rec.cleared ? 'line-through' : ''}">${vInfo.name}</p>
+              ${rec.note ? `<p class="text-xs text-slate-500 mt-1 italic">"${rec.note}"</p>` : ''}
+              <div class="mt-3 p-3 rounded-xl bg-slate-100/80 border border-slate-200/70 text-xs">
+                <p class="text-slate-700"><span class="font-bold text-emerald-800">Bentuk Pembinaan Awal:</span> ${pembinaanText}</p>
+                <p class="text-slate-500 mt-0.5"><span class="font-semibold">Penanggung Jawab:</span> ${picText}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderSiswaPemutihanPage() {
+      const student = getActiveStudent();
+      const targetSelect = document.getElementById('proofTargetRecordSelect');
+      const activeRecords = student.records.filter(r => !r.cleared);
+
+      if (activeRecords.length === 0) {
+        targetSelect.innerHTML = `<option value="GENERAL">Pengajuan Pembinaan Umum / Bebas Catatan Aktif</option>`;
+      } else {
+        targetSelect.innerHTML = `<option value="ALL_ACTIVE">Seluruh Catatan Pelanggaran Aktif (${activeRecords.length} Catatan)</option>` +
+          activeRecords.map(rec => {
+            const vInfo = VIOLATION_CATALOG.find(v => v.id === rec.violationId) || { name: 'Pelanggaran Tata Tertib' };
+            return `<option value="${rec.id}">[${formatTierLabel(rec.tier)} • ${rec.count}x] ${vInfo.name} (${rec.date})</option>`;
+          }).join('');
+      }
+
+      const myProofs = appState.proofSubmissions.filter(p => p.studentId === student.id).slice().reverse();
+      const proofListEl = document.getElementById('siswaProofHistoryList');
+      if (myProofs.length === 0) {
+        proofListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Belum ada bukti pemutihan yang diunggah.</p>`;
+      } else {
+        proofListEl.innerHTML = myProofs.map(p => {
+          const badge = p.status === 'approved'
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Disetujui & Diputihkan</span>'
+            : p.status === 'rejected'
+              ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-extrabold">Ditolak / Unggah Ulang</span>'
+              : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Menunggu Verifikasi Guru</span>';
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-slate-500">${p.date}</span>
+                ${badge}
+              </div>
+              <p class="text-xs font-semibold text-slate-800">${p.note}</p>
+              <p class="text-[11px] text-emerald-700 font-medium truncate"><i class="fa-solid fa-paperclip mr-1"></i>${p.fileName}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function handleProofFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      document.getElementById('proofFileLabel').textContent = file.name;
+      const wrap = document.getElementById('proofUploadPreviewWrap');
+      const img = document.getElementById('proofUploadPreviewImg');
+      const fname = document.getElementById('proofUploadFileName');
+      wrap.classList.remove('hidden');
+      fname.textContent = `File terpilih: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          uploadedFileBuffer = {
+            fileName: file.name,
+            fileType: 'image',
+            fileData: e.target.result
+          };
+          img.src = e.target.result;
+          img.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        uploadedFileBuffer = {
+          fileName: file.name,
+          fileType: 'document',
+          fileData: ''
+        };
+        img.classList.add('hidden');
+      }
+    }
+
+    function submitSiswaProof(e) {
+      e.preventDefault();
+      const student = getActiveStudent();
+      const activityType = document.getElementById('proofActivityTypeSelect').value;
+      const rawNote = document.getElementById('proofNotesInput').value.trim();
+
+      if (!uploadedFileBuffer) {
+        showToast("Silakan pilih file foto atau dokumen bukti terlebih dahulu.", "error");
+        return;
+      }
+
+      const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      appState.proofSubmissions.push({
+        id: 'P' + Date.now(),
+        studentId: student.id,
+        studentName: student.name,
+        studentNisn: student.nisn,
+        studentClass: student.kelas,
+        walas: student.walas,
+        date: today,
+        note: `[${activityType}] ${rawNote}`,
+        fileName: uploadedFileBuffer.fileName,
+        fileType: uploadedFileBuffer.fileType,
+        fileData: uploadedFileBuffer.fileData,
+        status: 'pending'
+      });
+
+      saveProofsToStorage();
+
+      uploadedFileBuffer = null;
+      document.getElementById('proofFileInput').value = '';
+      document.getElementById('proofFileLabel').textContent = 'Klik untuk pilih Foto / PDF Bukti Kegiatan';
+      document.getElementById('proofUploadPreviewWrap').classList.add('hidden');
+      document.getElementById('proofNotesInput').value = '';
+
+      renderSiswaPemutihanPage();
+      showToast("Bukti pemutihan berhasil dikirim ke Guru / Wali Kelas / Tim Tanse!", "success");
+    }
+
+    // =========================================================================
+    // 9. RENDER HOME GURU (VERIFIKASI BUKTI PEMUTIHAN MURID & REKAP ROMBEL)
+    // =========================================================================
+    function renderGuruHome() {
+      const clsFilter = document.getElementById('guruClassFilter').value;
+      const statusFilter = document.getElementById('guruStatusFilter').value;
+      const searchQ = document.getElementById('guruSearchInput').value.toLowerCase().trim();
+
+      const walasInfoEl = document.getElementById('guruRombelWalasInfo');
+      if (clsFilter === 'ALL') {
+        walasInfoEl.textContent = "Menampilkan seluruh rombel kelas 11 A – 11 E (157 peserta didik)";
+      } else {
+        walasInfoEl.textContent = `Rombel ${clsFilter} • Wali Kelas: ${WALAS_BY_CLASS[clsFilter]}`;
+      }
+
+      const studentsWithCases = appState.students.filter(s => s.records.some(r => !r.cleared));
+      const pendingProofs = appState.proofSubmissions.filter(p => p.status === 'pending');
+      const approvedProofs = appState.proofSubmissions.filter(p => p.status === 'approved');
+      let totalActiveViolations = 0;
+      appState.students.forEach(s => {
+        s.records.forEach(r => { if (!r.cleared) totalActiveViolations += r.count; });
+      });
+
+      document.getElementById('guruStatCards').innerHTML = `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Peserta Didik</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">157</p>
+          <p class="text-xs text-emerald-700 font-semibold mt-1">Kelas 11 A – 11 E</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Murid Dengan Catatan</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">${studentsWithCases.length}</p>
+          <p class="text-xs text-slate-500 mt-1">${totalActiveViolations} total kejadian aktif</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-300 bg-amber-50/40">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Bukti Pemutihan Masuk</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">${pendingProofs.length}</p>
+          <p class="text-xs text-amber-900 font-semibold mt-1">Menunggu verifikasi guru</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Pemutihan Disetujui</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">${approvedProofs.length}</p>
+          <p class="text-xs text-slate-500 mt-1">Sesuai Pasal 14 BPKM</p>
+        </div>
+      `;
+
+      document.getElementById('pendingProofBadge').textContent = `${pendingProofs.length} Menunggu Verifikasi`;
+      const proofListEl = document.getElementById('guruProofSubmissionsList');
+      if (appState.proofSubmissions.length === 0) {
+        proofListEl.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">Belum ada bukti pemutihan yang diunggah oleh murid.</div>`;
+      } else {
+        proofListEl.innerHTML = appState.proofSubmissions.slice().reverse().map(proof => {
+          const statusBadge = proof.status === 'approved'
+            ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold"><i class="fa-solid fa-check-circle mr-1"></i>Disetujui & Diputihkan</span>'
+            : proof.status === 'rejected'
+              ? '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold"><i class="fa-solid fa-circle-xmark mr-1"></i>Ditolak</span>'
+              : '<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold"><i class="fa-solid fa-clock mr-1"></i>Menunggu Verifikasi</span>';
+
+          return `
+            <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 ${proof.status !== 'pending' ? 'bg-slate-50/70' : ''}">
+              <div class="flex flex-col sm:flex-row items-start gap-4 flex-1">
+                <div onclick="previewProofModal('${proof.id}')" class="w-full sm:w-32 h-24 rounded-xl border border-slate-300 bg-slate-100 overflow-hidden shrink-0 cursor-pointer group relative flex items-center justify-center">
+                  ${proof.fileType === 'image' && proof.fileData
+                    ? `<img src="${proof.fileData}" alt="Bukti" class="w-full h-full object-cover group-hover:scale-105 transition" />`
+                    : `<div class="text-center p-2"><i class="fa-solid fa-file-pdf text-2xl text-rose-600"></i><p class="text-[10px] font-bold text-slate-600 mt-1 truncate max-w-[100px]">${proof.fileName}</p></div>`
+                  }
+                  <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold">Lihat</span>
+                </div>
+
+                <div class="space-y-1 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm sm:text-base font-extrabold text-slate-900">${proof.studentName}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">${proof.studentClass}</span>
+                    <span class="text-xs text-slate-500">NISN: ${proof.studentNisn}</span>
+                    ${statusBadge}
+                  </div>
+                  <p class="text-xs font-semibold text-emerald-800">Wali Kelas: ${proof.walas} • Diunggah: ${proof.date}</p>
+                  <p class="text-xs sm:text-sm text-slate-700 bg-slate-100 p-3 rounded-xl border border-slate-200/80 mt-1.5">"${proof.note}"</p>
+                  <p class="text-[11px] text-slate-500"><i class="fa-solid fa-paperclip mr-1"></i>File: <strong>${proof.fileName}</strong></p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                <button type="button" onclick="previewProofModal('${proof.id}')" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+                  <i class="fa-solid fa-eye mr-1"></i> Perbesar Bukti
+                </button>
+                ${proof.status === 'pending' ? `
+                  <button type="button" onclick="rejectProofSubmission('${proof.id}')" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                    Tolak
+                  </button>
+                  <button type="button" onclick="approveProofSubmission('${proof.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-check-double"></i> Setujui & Putihkan
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const filteredStudents = appState.students.filter(s => {
+        const matchCls = clsFilter === 'ALL' || s.kelas === clsFilter;
+        const matchStatus = statusFilter === 'ALL' || s.records.length > 0;
+        const matchSearch = !searchQ || s.name.toLowerCase().includes(searchQ) || s.nisn.includes(searchQ);
+        return matchCls && matchStatus && matchSearch;
+      });
+
+      const recapListEl = document.getElementById('guruStudentRecapList');
+      if (filteredStudents.length === 0) {
+        recapListEl.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">Tidak ada data murid yang sesuai filter.</div>`;
+      } else {
+        recapListEl.innerHTML = filteredStudents.map(st => {
+          const { counts, highestProcedure } = calculateStudentStats(st);
+          const hasActive = (counts.t0 + counts.t1 + counts.t2 + counts.t3 + counts.t4 + counts.t5) > 0;
+          return `
+            <div class="p-5 hover:bg-slate-50/70 transition space-y-3">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm sm:text-base font-extrabold text-slate-900">${st.name}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">${st.kelas}</span>
+                    <span class="text-xs text-slate-500 font-semibold">NISN: ${st.nisn}</span>
+                  </div>
+                  <p class="text-xs font-semibold text-emerald-800 mt-0.5">Wali Kelas: ${st.walas}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${counts.t0 > 0 ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-800">T0: ${counts.t0}x</span>` : ''}
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${counts.t1 > 0 ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-400'}">T1: ${counts.t1}x</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${counts.t2 > 0 ? 'bg-teal-100 text-teal-900' : 'bg-slate-100 text-slate-400'}">T2: ${counts.t2}x</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${counts.t3 > 0 ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-400'}">T3: ${counts.t3}x</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${counts.t4 > 0 ? 'bg-orange-100 text-orange-900' : 'bg-slate-100 text-slate-400'}">T4: ${counts.t4}x</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${counts.t5 > 0 ? 'bg-rose-100 text-rose-900' : 'bg-slate-100 text-slate-400'}">T5: ${counts.t5}x</span>
+                  <button type="button" onclick="quickInputForStudent('${st.id}')" class="ml-1 px-3 py-1 rounded-lg bg-slate-900 hover:bg-emerald-800 text-white text-xs font-bold transition">
+                    + Catat
+                  </button>
+                </div>
+              </div>
+
+              ${highestProcedure ? `
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-extrabold text-amber-950">${highestProcedure.title}:</span>
+                    <span class="text-amber-900">${highestProcedure.pemutihan}</span>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${st.records.length > 0 ? `
+                <div class="pl-3 border-l-2 border-slate-200 space-y-1.5">
+                  ${st.records.map(rec => {
+                    const vInfo = VIOLATION_CATALOG.find(v => v.id === rec.violationId) || { name: 'Pelanggaran Tata Tertib' };
+                    return `
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="${rec.cleared ? 'line-through text-slate-400' : 'text-slate-700'}">
+                          <span class="font-extrabold">[${formatTierLabel(rec.tier)} • ${rec.count}x]</span> ${vInfo.name} <span class="text-slate-400">(${rec.date})</span>
+                          ${rec.cleared ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold no-underline inline-block">Diputihkan</span>' : ''}
+                        </div>
+                        <button type="button" onclick="deleteRecordFromGuru('${st.id}', '${rec.id}')" class="text-slate-400 hover:text-rose-600 transition" title="Hapus catatan">
+                          <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : (hasActive ? '' : '<p class="text-xs text-slate-400">Catatan BPKM bersih.</p>')}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function previewProofModal(proofId) {
+      const proof = appState.proofSubmissions.find(p => p.id === proofId);
+      if (!proof) return;
+
+      const mediaHtml = (proof.fileType === 'image' && proof.fileData)
+        ? `<img src="${proof.fileData}" alt="Bukti Pemutihan" class="w-full rounded-xl border border-slate-200 my-3 max-h-72 object-contain bg-slate-50" />`
+        : `<div class="p-4 my-3 rounded-xl bg-slate-100 border border-slate-200 text-center"><i class="fa-solid fa-file-pdf text-3xl text-rose-600 mb-1"></i><p class="text-xs font-bold">${proof.fileName}</p></div>`;
+
+      openModal(
+        `Bukti Pemutihan — ${proof.studentName} (${proof.studentClass})`,
+        `
+          <p class="text-xs font-semibold text-emerald-800">NISN: ${proof.studentNisn} • Wali Kelas: ${proof.walas}</p>
+          ${mediaHtml}
+          <p class="text-xs text-slate-700 bg-amber-50 p-3 rounded-xl border border-amber-200"><strong>Keterangan Murid:</strong> ${proof.note}</p>
+        `,
+        proof.status === 'pending' ? () => approveProofSubmission(proof.id) : null,
+        proof.status === 'pending' ? 'Setujui & Putihkan Catatan' : null
+      );
+    }
+
+    function approveProofSubmission(proofId) {
+      const proof = appState.proofSubmissions.find(p => p.id === proofId);
+      if (!proof) return;
+
+      proof.status = 'approved';
+      const student = appState.students.find(s => s.id === proof.studentId);
+      if (student) {
+        student.records.forEach(r => { if (!r.cleared) r.cleared = true; });
+      }
+
+      saveProofsToStorage();
+      saveStudentsToStorage();
+      renderGuruHome();
+      showToast(`Bukti pemutihan ${proof.studentName} disetujui! Catatan pelanggaran aktif telah diputihkan.`, "success");
+    }
+
+    function rejectProofSubmission(proofId) {
+      const proof = appState.proofSubmissions.find(p => p.id === proofId);
+      if (!proof) return;
+      proof.status = 'rejected';
+      saveProofsToStorage();
+      renderGuruHome();
+      showToast(`Bukti pemutihan ${proof.studentName} ditolak. Murid diminta mengunggah ulang.`, "info");
+    }
+
+    function quickInputForStudent(studentId) {
+      appState.activeStudentId = studentId;
+      switchPage('input');
+      document.getElementById('inputClassFilter').value = 'ALL';
+      filterInputStudents();
+      document.getElementById('inputStudentSelect').value = studentId;
+      updateSelectedStudentInfoBox();
+    }
+
+    function deleteRecordFromGuru(studentId, recordId) {
+      const st = appState.students.find(s => s.id === studentId);
+      if (!st) return;
+      openModal(
+        "Hapus Catatan Pelanggaran",
+        `<p>Hapus catatan pelanggaran ini dari BPKM <strong>${st.name}</strong>?</p>`,
+        () => {
+          st.records = st.records.filter(r => r.id !== recordId);
+          saveStudentsToStorage();
+          renderGuruHome();
+          showToast("Catatan pelanggaran dihapus.", "info");
+        },
+        "Hapus Catatan"
+      );
+    }
+
+    function confirmResetDemoData() {
+      openModal(
+        "Reset Data BPKM ke Awal",
+        "<p>Kembalikan seluruh data pelanggaran 157 murid dan bukti pemutihan ke kondisi awal demo?</p>",
+        () => {
+          appState.students = buildDefaultStudents();
+          appState.proofSubmissions = buildDefaultProofs();
+          saveStudentsToStorage(appState.students);
+          saveProofsToStorage(appState.proofSubmissions);
+          renderGuruHome();
+          showToast("Seluruh data berhasil di-reset ke awal.", "info");
+        },
+        "Ya, Reset"
+      );
+    }
+
+    // =========================================================================
+    // 10. FORM INPUT PELANGGARAN (KHUSUS GURU - LOGIKA DINAMIS KETERLAMBATAN)
+    // =========================================================================
+    function filterInputStudents() {
+      const cls = document.getElementById('inputClassFilter').value;
+      const sel = document.getElementById('inputStudentSelect');
+      const badge = document.getElementById('inputStudentCountBadge');
+
+      const filtered = cls === 'ALL' ? appState.students : appState.students.filter(s => s.kelas === cls);
+      badge.textContent = `${filtered.length} Murid`;
+      sel.innerHTML = filtered.map(s =>
+        `<option value="${s.id}">${s.name} — ${s.kelas} (NISN: ${s.nisn})</option>`
+      ).join('');
+      updateSelectedStudentInfoBox();
+    }
+
+    function updateSelectedStudentInfoBox() {
+      const stId = document.getElementById('inputStudentSelect').value;
+      const st = appState.students.find(s => s.id === stId);
+      if (!st) return;
+      document.getElementById('metaNisn').textContent = st.nisn;
+      document.getElementById('metaWalas').textContent = `${st.walas} (Kelas ${st.kelas})`;
+    }
+
+    function populateViolationDropdown() {
+      const select = document.getElementById('inputViolationType');
+      const categories = [
+        "A. Kehadiran dan Kegiatan Belajar Mengajar",
+        "B. Seragam Sekolah dan Pakaian",
+        "C. Kepribadian"
+      ];
+
+      let html = '';
+      categories.forEach(cat => {
+        const items = VIOLATION_CATALOG.filter(v => v.cat === cat);
+        if (items.length > 0) {
+          html += `<optgroup label="${cat}">`;
+          items.forEach(item => {
+            html += `<option value="${item.id}">${item.name}</option>`;
+          });
+          html += `</optgroup>`;
+        }
+      });
+      select.innerHTML = html;
+      onViolationTypeChange();
+    }
+
+    function updatePreviewBox(tier, pembinaan, pic) {
+      const badge = document.getElementById('previewTierBadge');
+      badge.textContent = formatTierLabel(tier);
+      badge.className = `px-2.5 py-0.5 rounded-md text-xs font-bold ${getTierBadgeClass(tier)}`;
+      document.getElementById('previewPembinaan').textContent = pembinaan;
+      document.getElementById('previewPic').textContent = pic;
+    }
+
+    function onViolationTypeChange() {
+      const vId = document.getElementById('inputViolationType').value;
+      const item = VIOLATION_CATALOG.find(v => v.id === vId);
+      if (!item) return;
+
+      const countVal = parseInt(document.getElementById('inputCount').value || '1', 10) || 1;
+      const countHint = document.getElementById('countRuleHint');
+      const tierHint = document.getElementById('tierRuleHint');
+
+      if (item.isDynamicLateness) {
+        const rule = getLatenessRuleByCount(countVal);
+        document.getElementById('inputTier').value = rule.tier;
+        countHint.textContent = "1–2x = Tingkat 0 | 3–5x = Tingkat I | 6–8x = Tingkat II | ≥9x = Tingkat III";
+        tierHint.textContent = rule.hint;
+        updatePreviewBox(rule.tier, rule.pembinaan, rule.pic);
+      } else {
+        document.getElementById('inputTier').value = item.tier;
+        countHint.textContent = "Jumlah kejadian yang tercatat pada laporan ini.";
+        tierHint.textContent = "Otomatis menyesuaikan katalog pelanggaran (dapat disesuaikan manual).";
+        updatePreviewBox(item.tier, item.pembinaan, item.pic);
+      }
+    }
+
+    function onCountInputChange() {
+      const vId = document.getElementById('inputViolationType').value;
+      const item = VIOLATION_CATALOG.find(v => v.id === vId);
+      if (!item) return;
+
+      const countVal = parseInt(document.getElementById('inputCount').value || '1', 10) || 1;
+      if (item.isDynamicLateness) {
+        const rule = getLatenessRuleByCount(countVal);
+        document.getElementById('inputTier').value = rule.tier;
+        document.getElementById('tierRuleHint').textContent = rule.hint;
+        updatePreviewBox(rule.tier, rule.pembinaan, rule.pic);
+      }
+    }
+
+    function onTierManualChange() {
+      const vId = document.getElementById('inputViolationType').value;
+      const item = VIOLATION_CATALOG.find(v => v.id === vId);
+      const manualTier = parseInt(document.getElementById('inputTier').value, 10);
+
+      if (item && item.isDynamicLateness) {
+        const mapByTier = {
+          0: { pembinaan: "Teguran lisan, pencatatan di BPKM, dan pembinaan kedisiplinan oleh Piket", pic: "Piket" },
+          1: { pembinaan: "Menghafal bacaan shalat dan artinya", pic: "Piket" },
+          2: { pembinaan: "Menulis resensi buku adab", pic: "Piket" },
+          3: { pembinaan: "Shalat dhuha 12 rakaat dilanjutkan dengan membaca surat Al Waqiah dan menuliskan inti sarinya", pic: "Piket dan walas" }
+        };
+        const info = mapByTier[manualTier] || { pembinaan: item.pembinaan, pic: item.pic };
+        updatePreviewBox(manualTier, info.pembinaan, info.pic);
+      } else if (item) {
+        updatePreviewBox(manualTier, item.pembinaan, item.pic);
+      }
+    }
+
+    function adjustInputCount(delta) {
+      const el = document.getElementById('inputCount');
+      let val = parseInt(el.value || '1', 10) + delta;
+      if (val < 1) val = 1;
+      if (val > 50) val = 50;
+      el.value = val;
+      onCountInputChange();
+    }
+
+    function submitViolationForm(e) {
+      e.preventDefault();
+      const studentId = document.getElementById('inputStudentSelect').value;
+      const violationId = document.getElementById('inputViolationType').value;
+      const count = parseInt(document.getElementById('inputCount').value, 10) || 1;
+      const tier = parseInt(document.getElementById('inputTier').value, 10);
+      const note = document.getElementById('inputNotes').value.trim();
+
+      const student = appState.students.find(s => s.id === studentId);
+      if (!student || !violationId) return;
+
+      const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const customPembinaan = document.getElementById('previewPembinaan').textContent;
+      const customPic = document.getElementById('previewPic').textContent;
+
+      student.records.push({
+        id: 'R' + Date.now(),
+        violationId,
+        count,
+        tier: isNaN(tier) ? 0 : tier,
+        customPembinaan,
+        customPic,
+        date: today,
+        note,
+        cleared: false
+      });
+
+      if (tier === 5) {
+        student.konferensiCount = (student.konferensiCount || 0) + 1;
+      }
+
+      saveStudentsToStorage();
+
+      document.getElementById('inputCount').value = 1;
+      document.getElementById('inputNotes').value = '';
+      switchPage('home');
+      showToast(`Catatan (${count}x ${formatTierLabel(tier)}) tersimpan untuk ${student.name} (${student.kelas}).`, 'success');
+    }
+
+    // =========================================================================
+    // 11. E-BOOK READER LOGIC (TAMPIL LANGSUNG SEMUA PASAL 1 - 15)
+    // =========================================================================
+    function renderFullEbookDocument() {
+      const quickJumpBar = document.getElementById('ebookQuickJumpBar');
+      const fullContainer = document.getElementById('ebookFullDocumentContainer');
+
+      quickJumpBar.innerHTML = EBOOK_PASAL.map((item, idx) => `
+        <button type="button" onclick="scrollToPasal('ebook-pasal-${idx}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50 text-[11px] font-bold text-slate-700 hover:text-emerald-900 transition">
+          ${item.pasal}
+        </button>
+      `).join('');
+
+      fullContainer.innerHTML = `
+        <div class="text-center pb-6 border-b-2 border-amber-300">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-800">SMA Islam Al Azhar 19 Ciracas</p>
+          <h3 class="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">PENJELASAN TATA TERTIB</h3>
+          <p class="text-xs text-slate-500 mt-1">Pasal 1 s.d. Pasal 15 • Pedoman Resmi Kedisiplinan Murid</p>
+        </div>
+        ${EBOOK_PASAL.map((p, idx) => renderSinglePasalHtml(p, `ebook-pasal-${idx}`)).join('<hr class="border-amber-300/70" />')}
+      `;
+    }
+
+    function scrollToPasal(elementId) {
+      const target = document.getElementById(elementId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderSinglePasalHtml(pasalObj, elementId) {
+      return `
+        <article id="${elementId}" class="scroll-mt-24">
+          <div class="text-center mb-5 pb-3 border-b border-amber-300/70">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-900 text-amber-300 text-xs font-extrabold tracking-widest uppercase mb-1.5">${pasalObj.pasal}</span>
+            <h3 class="text-xl sm:text-2xl font-serif font-bold text-slate-900 tracking-wide">${pasalObj.judul}</h3>
+          </div>
+          <div class="space-y-2.5 text-slate-800 text-sm sm:text-base leading-relaxed">
+            ${pasalObj.konten.map(line => {
+              const isSubHeader = /^[12]\.\s(MURID|BAJU|CELANA|ROK|PAKAIAN|KAOS|SEPATU)|^[AB]\.\s/.test(line.trim());
+              const isIndented = line.startsWith('   ');
+              if (isSubHeader) {
+                return `<p class="font-extrabold text-emerald-900 pt-2">${line.trim()}</p>`;
+              }
+              return `<p class="${isIndented ? 'pl-5 sm:pl-7 text-slate-700' : ''}">${line.trim()}</p>`;
+            }).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 12. CUSTOM MODAL & TOAST HELPERS (NO ALERT/CONFIRM)
+    // =========================================================================
+    function openModal(title, bodyHtml, onConfirm, confirmLabel = "Ya, Lanjutkan") {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+
+      if (onConfirm && confirmLabel) {
+        confirmBtn.classList.remove('hidden');
+        confirmBtn.textContent = confirmLabel;
+        confirmBtn.onclick = () => {
+          closeModal();
+          onConfirm();
+        };
+      } else {
+        confirmBtn.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        error: 'bg-rose-800 text-white border-rose-600',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3.5 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center gap-3 fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-amber-300' : 'fa-circle-check text-amber-400'} text-base"></i>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
